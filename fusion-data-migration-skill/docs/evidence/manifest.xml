@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest schema_version="1.0" generator="engine/packager.py">
+  <object>Inventory Item</object>
+  <run_id>run-local</run_id>
+  <batch_id>1</batch_id>
+  <created_utc>2026-11-30T14:00:12Z</created_utc>
+  <source_row_count>96</source_row_count>
+  <skill name="inventory-item-migration" version="0.1.0" status="draft" open_tbd="19" />
+  <package name="InventoryItemImport_run-local.zip" encoding="utf-8" delimiter="," quote_char="&quot;" line_ending="CRLF" header_row="false" />
+  <row_counts source="96" excluded="7" transformed="89" rejected="25" packaged="64" />
+  <validation status="PASS_WITH_REJECTIONS" unresolved_errors="0" records_accepted="64" records_rejected="25" report="validation_report.json" report_sha256="308dedb3f846d2ea6cab17da9aea102c3b2d4d946cff1cf810abc259406a3568" />
+  <reconciliation status="BALANCED" equation="96 = 64 + 25 + 7" report="reconciliation_report.json" report_sha256="95418e13bde42b4623786035cb9b3986ffd70bd2a85432a7ba1428be5254c2d7" />
+  <signoff gate="PKG-008" status="PENDING" by="" date_utc="" note="Manual gate PKG-008 not recorded; draft package." />
+  <files>
+    <file name="EgpSystemItemsInterface.csv" tab="EgpSystemItemsInterface" row_count="64" sha256="1b84ee4a27fae18aea46d8f076fbb8f8cb9a0ea8770bb6a1bde4dde1440a11cd" required="true" size_bytes="15549">
+      <columns>
+        <column position="1" name="TRANSACTION_TYPE" />
+        <column position="2" name="BATCH_ID" />
+        <column position="3" name="ORGANIZATION_CODE" />
+        <column position="4" name="ITEM_NUMBER" />
+        <column position="5" name="DESCRIPTION" />
+        <column position="6" name="LONG_DESCRIPTION" />
+        <column position="7" name="PRIMARY_UOM_NAME" />
+        <column position="8" name="ITEM_CLASS_NAME" />
+        <column position="9" name="USER_ITEM_TYPE" />
+        <column position="10" name="INVENTORY_ITEM_STATUS_CODE" />
+        <column position="11" name="START_DATE_ACTIVE" />
+        <column position="12" name="END_DATE_ACTIVE" />
+        <column position="13" name="LIST_PRICE_PER_UNIT" />
+        <column position="14" name="UNIT_WEIGHT" />
+        <column position="15" name="WEIGHT_UOM_CODE" />
+        <column position="16" name="INVENTORY_ITEM_FLAG" />
+        <column position="17" name="STOCK_ENABLED_FLAG" />
+        <column position="18" name="MTL_TRANSACTIONS_ENABLED_FLAG" />
+        <column position="19" name="PURCHASING_ITEM_FLAG" />
+        <column position="20" name="CUSTOMER_ORDER_FLAG" />
+        <column position="21" name="SHIPPABLE_ITEM_FLAG" />
+        <column position="22" name="SOURCE_SYSTEM_CODE" />
+        <column position="23" name="SOURCE_SYSTEM_REFERENCE" />
+      </columns>
+    </file>
+    <file name="EgpItemCategoriesInterface.csv" tab="EgpItemCategoriesInterface" row_count="64" sha256="8d958bcd7ad6689e8addbe96397d6ec6d874043c94c3b104479abead295265a1" required="false" size_bytes="3994">
+      <columns>
+        <column position="1" name="TRANSACTION_TYPE" />
+        <column position="2" name="BATCH_ID" />
+        <column position="3" name="ORGANIZATION_CODE" />
+        <column position="4" name="ITEM_NUMBER" />
+        <column position="5" name="CATEGORY_SET_NAME" />
+        <column position="6" name="CATEGORY_NAME" />
+      </columns>
+    </file>
+  </files>
+</manifest>

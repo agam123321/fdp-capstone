@@ -1,0 +1,228 @@
+{
+  "tool": "python scripts/docgen.py build",
+  "generated_utc": "2026-12-01 09:15:55Z",
+  "status": "BUILT",
+  "document": {
+    "title": "FSD: Inventory Item Migration",
+    "type": "FSD",
+    "version": "0.1",
+    "status": "draft",
+    "date": "TBD-001",
+    "authors": [
+      "TBD-002"
+    ],
+    "signoff": {
+      "required": true,
+      "status": "PENDING",
+      "approver": "TBD-003",
+      "date": "TBD-003"
+    }
+  },
+  "inputs": {
+    "spec": "C:/Users/AgamRawat/Desktop/FDP/tech-doc-toolkit/output/spec.yaml",
+    "spec_sha256": "43be70bd9df77095419b76b94ef25fa8ec76334303270357f344cbf07b396182",
+    "bundle": "C:/Users/AgamRawat/Desktop/FDP/tech-doc-toolkit/output/requirements_bundle.md",
+    "bundle_sha256": "3934f59382164a7d3c1f6bdb079f79d778a4394bd9313a925478070208917f6e",
+    "toc": "built-in default (templates/fsd_toc.yaml)"
+  },
+  "validation": {
+    "status": "PASS",
+    "strict": true,
+    "errors": 0,
+    "warnings": 0,
+    "open_tbds": 40,
+    "unresolved_conflicts": 4
+  },
+  "counts": {
+    "sections": 40,
+    "tables": 27,
+    "figures": 6,
+    "ids_checked": 136
+  },
+  "files": [
+    {
+      "name": "FSD_Inventory_Item_Migration_v0.1.docx",
+      "format": "docx",
+      "status": "WRITTEN",
+      "note": "",
+      "bytes": 484958,
+      "sha256": "ebb18f48a1030912942d2c5692b3a657088051cd8e1f89d927e01a9de3e56bc2"
+    },
+    {
+      "name": "FSD_Inventory_Item_Migration_v0.1.md",
+      "format": "md",
+      "status": "WRITTEN",
+      "note": "",
+      "bytes": 55483,
+      "sha256": "eb0220474e52f27278dcefc545d01268ab881e67dddceee00789132495142565"
+    },
+    {
+      "name": "FSD_Inventory_Item_Migration_v0.1.html",
+      "format": "html",
+      "status": "WRITTEN",
+      "note": "",
+      "bytes": 691492,
+      "sha256": "6e6bfdc0b80319e31dc1e95b38b6c5497474c67485d9957a4b2f32fd668fd3f6"
+    },
+    {
+      "name": "FSD_Inventory_Item_Migration_v0.1.pdf",
+      "format": "pdf",
+      "status": "WRITTEN",
+      "note": "",
+      "bytes": 1192894,
+      "sha256": "a845b78576e59a6b0c774a9f6d1957a7fe09500007ac58de8e5b263a7ba650ee"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "DG-01",
+      "type": "context",
+      "format": "graphviz",
+      "status": "RENDERED",
+      "nodes": 6,
+      "source": "diagrams/DG-01.dot",
+      "image": "diagrams/DG-01.png",
+      "pixels": [
+        1891,
+        422
+      ],
+      "text_pt_on_a4": 9.7,
+      "message": ""
+    },
+    {
+      "id": "DG-02",
+      "type": "process_flow",
+      "format": "mermaid",
+      "status": "RENDERED",
+      "nodes": 10,
+      "source": "diagrams/DG-02.mmd",
+      "image": "diagrams/DG-02.png",
+      "pixels": [
+        2352,
+        297
+      ],
+      "text_pt_on_a4": 9.6,
+      "message": ""
+    },
+    {
+      "id": "DG-03",
+      "type": "data_model",
+      "format": "mermaid",
+      "status": "RENDERED",
+      "nodes": 4,
+      "source": "diagrams/DG-03.mmd",
+      "image": "diagrams/DG-03.png",
+      "pixels": [
+        1350,
+        1734
+      ],
+      "text_pt_on_a4": 12.0,
+      "message": ""
+    },
+    {
+      "id": "DG-04",
+      "type": "data_flow",
+      "format": "graphviz",
+      "status": "RENDERED",
+      "nodes": 11,
+      "source": "diagrams/DG-04.dot",
+      "image": "diagrams/DG-04.png",
+      "pixels": [
+        1023,
+        1608
+      ],
+      "text_pt_on_a4": 13.5,
+      "message": ""
+    },
+    {
+      "id": "DG-05",
+      "type": "state",
+      "format": "mermaid",
+      "status": "RENDERED",
+      "nodes": 7,
+      "source": "diagrams/DG-05.mmd",
+      "image": "diagrams/DG-05.png",
+      "pixels": [
+        1458,
+        1467
+      ],
+      "text_pt_on_a4": 12.0,
+      "message": ""
+    },
+    {
+      "id": "DG-06",
+      "type": "sequence",
+      "format": "mermaid",
+      "status": "RENDERED",
+      "nodes": 4,
+      "source": "diagrams/DG-06.mmd",
+      "image": "diagrams/DG-06.png",
+      "pixels": [
+        2352,
+        1290
+      ],
+      "text_pt_on_a4": 9.6,
+      "message": ""
+    }
+  ],
+  "checks": [
+    {
+      "id": "BV-01",
+      "result": "PASS",
+      "message": "4 of 4 requested files written"
+    },
+    {
+      "id": "BV-02",
+      "result": "PASS",
+      "message": "DOCX opens: 40 headings, 28 tables, 6 images"
+    },
+    {
+      "id": "BV-03",
+      "result": "PASS",
+      "message": "Markdown: 40 headings, 6 image links"
+    },
+    {
+      "id": "BV-04",
+      "result": "PASS",
+      "message": "HTML: 40 headings, 6 embedded images"
+    },
+    {
+      "id": "BV-05",
+      "result": "PASS",
+      "message": "PDF opens: 26 pages"
+    },
+    {
+      "id": "BV-06",
+      "result": "PASS",
+      "message": "all 136 document and requirement IDs are present in docx, md, html, pdf"
+    },
+    {
+      "id": "BV-07",
+      "result": "PASS",
+      "message": "6 of 6 diagrams rendered as valid PNG images"
+    },
+    {
+      "id": "BV-08",
+      "result": "PASS",
+      "message": "smallest diagram text is 9.6 pt on an A4 page (minimum 7.0 pt)"
+    },
+    {
+      "id": "BV-09",
+      "result": "PASS",
+      "message": "sign-off status is shown in every file (draft banner, sign-off PENDING)"
+    }
+  ],
+  "tools": {
+    "graphviz": "dot - graphviz version 16.1.2 (20261121.0218)",
+    "mermaid-cli": "12.2.0",
+    "browser": "msedge.exe"
+  },
+  "revision_history": [
+    {
+      "version": "0.1",
+      "date": "TBD-001",
+      "author": "TBD-002",
+      "summary": "First draft authored from the requirements bundle (S1 to S5): all sections written, 4 conflicts and 10 gaps carried as registered markers"
+    }
+  ]
+}

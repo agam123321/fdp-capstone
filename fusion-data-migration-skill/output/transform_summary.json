@@ -1,0 +1,222 @@
+{
+  "run_id": "run-local",
+  "skill": "C:\\Users\\AgamRawat\\Desktop\\FDP\\fusion-data-migration-skill\\skills\\inventory-item\\SKILL.md",
+  "skill_name": "inventory-item-migration",
+  "skill_version": "0.1.0",
+  "skill_status": "draft",
+  "parameters": {
+    "BATCH_ID": "1",
+    "RUN_ID": "run-local",
+    "AS_OF": "2025-01-01"
+  },
+  "source_file": "C:\\Users\\AgamRawat\\Desktop\\FDP\\fusion-data-migration-skill\\output\\source_items.csv",
+  "source_generated_by_loader": false,
+  "lint": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 1,
+    "gates": {
+      "A": "PASS",
+      "C": "PASS",
+      "D": "PASS",
+      "E": "PASS",
+      "F": "PASS",
+      "G": "PASS",
+      "H": "PASS",
+      "T": "WARN"
+    }
+  },
+  "source_rows": 96,
+  "excluded_rows": 7,
+  "excluded_by_rule": {
+    "EX-001": 2,
+    "EX-002": 5
+  },
+  "main_tab": "EgpSystemItemsInterface",
+  "transformed_rows": 89,
+  "tab_rows": {
+    "EgpSystemItemsInterface": 89,
+    "EgpItemCategoriesInterface": 89
+  },
+  "staging_rows": 89,
+  "row_accounting": {
+    "source": 96,
+    "excluded": 7,
+    "transformed": 89,
+    "balanced": true
+  },
+  "log_entries": 743,
+  "rule_stats": {
+    "EX-001": {
+      "applied": 0,
+      "changed": 0,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 2
+    },
+    "EX-002": {
+      "applied": 0,
+      "changed": 0,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 5
+    },
+    "TR-007": {
+      "applied": 178,
+      "changed": 160,
+      "unmapped": 2,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-001": {
+      "applied": 1424,
+      "changed": 8,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-002": {
+      "applied": 890,
+      "changed": 2,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-003": {
+      "applied": 178,
+      "changed": 7,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-012": {
+      "applied": 89,
+      "changed": 0,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-004": {
+      "applied": 178,
+      "changed": 110,
+      "unmapped": 4,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-005": {
+      "applied": 178,
+      "changed": 176,
+      "unmapped": 10,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-008": {
+      "applied": 89,
+      "changed": 89,
+      "unmapped": 1,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-006": {
+      "applied": 89,
+      "changed": 1,
+      "unmapped": 1,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-011": {
+      "applied": 178,
+      "changed": 91,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-010": {
+      "applied": 534,
+      "changed": 0,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-009": {
+      "applied": 534,
+      "changed": 0,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-013": {
+      "applied": 89,
+      "changed": 0,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    },
+    "TR-014": {
+      "applied": 89,
+      "changed": 89,
+      "unmapped": 0,
+      "invalid": 0,
+      "excluded": 0
+    }
+  },
+  "files": {
+    "execution_log": "execution_log.jsonl",
+    "EgpSystemItemsInterface": "EgpSystemItemsInterface.csv",
+    "EgpItemCategoriesInterface": "EgpItemCategoriesInterface.csv",
+    "staging": "staging_items.csv",
+    "excluded": "excluded_items.csv",
+    "summary": "transform_summary.json"
+  },
+  "excluded": [
+    {
+      "SOURCE_ROW_NUMBER": 42,
+      "EXCEL_ROW": 43,
+      "RECORD_KEY": "IO3|EL-RES-1003",
+      "EXCLUSION_RULE": "EX-001",
+      "REASON": "identical to source row 3"
+    },
+    {
+      "SOURCE_ROW_NUMBER": 43,
+      "EXCEL_ROW": 44,
+      "RECORD_KEY": "IO3|RM-ALR-3004",
+      "EXCLUSION_RULE": "EX-001",
+      "REASON": "identical to source row 18"
+    },
+    {
+      "SOURCE_ROW_NUMBER": 75,
+      "EXCEL_ROW": 76,
+      "RECORD_KEY": "IO3|EL-OLD-1201",
+      "EXCLUSION_RULE": "EX-002",
+      "REASON": "INVENTORY_ITEM_STATUS_CODE 'Inactive' is LK-STATUS IS_ACTIVE=N"
+    },
+    {
+      "SOURCE_ROW_NUMBER": 76,
+      "EXCEL_ROW": 77,
+      "RECORD_KEY": "IO1|EL-OLD-1202",
+      "EXCLUSION_RULE": "EX-002",
+      "REASON": "INVENTORY_ITEM_STATUS_CODE 'Obsolete' is LK-STATUS IS_ACTIVE=N"
+    },
+    {
+      "SOURCE_ROW_NUMBER": 77,
+      "EXCEL_ROW": 78,
+      "RECORD_KEY": "IO2|ME-OLD-2301",
+      "EXCLUSION_RULE": "EX-002",
+      "REASON": "INVENTORY_ITEM_STATUS_CODE 'Inactive' is LK-STATUS IS_ACTIVE=N"
+    },
+    {
+      "SOURCE_ROW_NUMBER": 78,
+      "EXCEL_ROW": 79,
+      "RECORD_KEY": "IO3|RM-OLD-3101",
+      "EXCLUSION_RULE": "EX-002",
+      "REASON": "INVENTORY_ITEM_STATUS_CODE 'Obsolete' is LK-STATUS IS_ACTIVE=N"
+    },
+    {
+      "SOURCE_ROW_NUMBER": 79,
+      "EXCEL_ROW": 80,
+      "RECORD_KEY": "IO1|PK-OLD-4201",
+      "EXCLUSION_RULE": "EX-002",
+      "REASON": "INVENTORY_ITEM_STATUS_CODE 'Inactive' is LK-STATUS IS_ACTIVE=N"
+    }
+  ]
+}

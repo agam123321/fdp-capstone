@@ -1,0 +1,433 @@
+{
+  "report": "reconciliation_report",
+  "skill_name": "inventory-item-migration",
+  "skill_version": "0.1.0",
+  "skill_status": "draft",
+  "run_id": "run-local",
+  "status": "BALANCED",
+  "balanced": true,
+  "equation": {
+    "source": 96,
+    "accepted": 64,
+    "rejected": 25,
+    "excluded": 7,
+    "sum": 96,
+    "holds": true
+  },
+  "pipeline": [
+    {
+      "stage": "source",
+      "file": "source_items.csv",
+      "rows": 96
+    },
+    {
+      "stage": "excluded",
+      "file": "excluded_items.csv",
+      "rows": 7,
+      "by_rule": {
+        "EX-001": 2,
+        "EX-002": 5
+      }
+    },
+    {
+      "stage": "transformed",
+      "file": "EgpSystemItemsInterface.csv",
+      "rows": 89
+    },
+    {
+      "stage": "rejected",
+      "file": "rejected_rows.csv",
+      "rows": 25,
+      "by_reason": {
+        "ERROR": 25
+      },
+      "records_by_rule": {
+        "VAL-B-001": 1,
+        "VAL-B-003": 1,
+        "VAL-B-010": 1,
+        "VAL-C-001": 1,
+        "VAL-C-002": 5,
+        "VAL-C-003": 4,
+        "VAL-C-004": 5,
+        "VAL-C-005": 1,
+        "VAL-C-006": 1,
+        "VAL-C-008": 6,
+        "VAL-F-003": 1,
+        "VAL-U-001": 4,
+        "VAL-U-003": 4
+      }
+    },
+    {
+      "stage": "accepted",
+      "file": "validated/EgpSystemItemsInterface.csv",
+      "rows": 64
+    }
+  ],
+  "tab_accounting": {
+    "EgpSystemItemsInterface": {
+      "transformed": 89,
+      "validated": 64,
+      "dropped_with_rejected_records": 25
+    },
+    "EgpItemCategoriesInterface": {
+      "transformed": 89,
+      "validated": 64,
+      "dropped_with_rejected_records": 25
+    }
+  },
+  "orphan_rows_rejected_outside_equation": 0,
+  "excluded_rows_detail": [
+    {
+      "source_row": 42,
+      "excel_row": 43,
+      "key": "IO3|EL-RES-1003",
+      "rule": "EX-001"
+    },
+    {
+      "source_row": 43,
+      "excel_row": 44,
+      "key": "IO3|RM-ALR-3004",
+      "rule": "EX-001"
+    },
+    {
+      "source_row": 75,
+      "excel_row": 76,
+      "key": "IO3|EL-OLD-1201",
+      "rule": "EX-002"
+    },
+    {
+      "source_row": 76,
+      "excel_row": 77,
+      "key": "IO1|EL-OLD-1202",
+      "rule": "EX-002"
+    },
+    {
+      "source_row": 77,
+      "excel_row": 78,
+      "key": "IO2|ME-OLD-2301",
+      "rule": "EX-002"
+    },
+    {
+      "source_row": 78,
+      "excel_row": 79,
+      "key": "IO3|RM-OLD-3101",
+      "rule": "EX-002"
+    },
+    {
+      "source_row": 79,
+      "excel_row": 80,
+      "key": "IO1|PK-OLD-4201",
+      "rule": "EX-002"
+    }
+  ],
+  "rejected_rows_detail": [
+    {
+      "source_row": 44,
+      "excel_row": 45,
+      "key": "SEA|EL-RES-1004",
+      "reason": "ERROR",
+      "rules": "VAL-U-001;VAL-U-003"
+    },
+    {
+      "source_row": 45,
+      "excel_row": 46,
+      "key": "SEA|ME-BLT-2002",
+      "reason": "ERROR",
+      "rules": "VAL-U-001;VAL-U-003"
+    },
+    {
+      "source_row": 46,
+      "excel_row": 47,
+      "key": "DAL|RM-PVC-3006",
+      "reason": "ERROR",
+      "rules": "VAL-U-001;VAL-U-003"
+    },
+    {
+      "source_row": 47,
+      "excel_row": 48,
+      "key": "CHI|MR-WPE-5003",
+      "reason": "ERROR",
+      "rules": "VAL-U-001;VAL-U-003"
+    },
+    {
+      "source_row": 48,
+      "excel_row": 49,
+      "key": "CHI|EL-CAP-1101",
+      "reason": "ERROR",
+      "rules": "VAL-C-002"
+    },
+    {
+      "source_row": 49,
+      "excel_row": 50,
+      "key": "SEA|EL-CAP-1102",
+      "reason": "ERROR",
+      "rules": "VAL-C-002"
+    },
+    {
+      "source_row": 50,
+      "excel_row": 51,
+      "key": "DAL|ME-NUT-2101",
+      "reason": "ERROR",
+      "rules": "VAL-C-002"
+    },
+    {
+      "source_row": 51,
+      "excel_row": 52,
+      "key": "CHI|MR-TAP-5101",
+      "reason": "ERROR",
+      "rules": "VAL-C-002"
+    },
+    {
+      "source_row": 52,
+      "excel_row": 53,
+      "key": "SEA|PK-LBL-4101",
+      "reason": "ERROR",
+      "rules": "VAL-C-002"
+    },
+    {
+      "source_row": 61,
+      "excel_row": 62,
+      "key": "SEA|ME-SCR-2201",
+      "reason": "ERROR",
+      "rules": "VAL-C-003"
+    },
+    {
+      "source_row": 62,
+      "excel_row": 63,
+      "key": "DAL|ME-SCR-2202",
+      "reason": "ERROR",
+      "rules": "VAL-C-003"
+    },
+    {
+      "source_row": 63,
+      "excel_row": 64,
+      "key": "CHI|ME-SCR-2203",
+      "reason": "ERROR",
+      "rules": "VAL-C-003"
+    },
+    {
+      "source_row": 64,
+      "excel_row": 65,
+      "key": "SEA|ME-SCR-2204",
+      "reason": "ERROR",
+      "rules": "VAL-C-003"
+    },
+    {
+      "source_row": 66,
+      "excel_row": 67,
+      "key": "CHI|MR-ODD-5201",
+      "reason": "ERROR",
+      "rules": "VAL-C-004;VAL-C-008"
+    },
+    {
+      "source_row": 67,
+      "excel_row": 68,
+      "key": "SEA|MR-ODD-5202",
+      "reason": "ERROR",
+      "rules": "VAL-C-004;VAL-C-008"
+    },
+    {
+      "source_row": 68,
+      "excel_row": 69,
+      "key": "DAL|MR-ODD-5203",
+      "reason": "ERROR",
+      "rules": "VAL-C-004;VAL-C-008"
+    },
+    {
+      "source_row": 69,
+      "excel_row": 70,
+      "key": "CHI|MR-ODD-5204",
+      "reason": "ERROR",
+      "rules": "VAL-C-004;VAL-C-008"
+    },
+    {
+      "source_row": 70,
+      "excel_row": 71,
+      "key": "SEA|MR-ODD-5205",
+      "reason": "ERROR",
+      "rules": "VAL-C-004;VAL-C-008"
+    },
+    {
+      "source_row": 72,
+      "excel_row": 73,
+      "key": "CHI|MR-ODD-5207",
+      "reason": "ERROR",
+      "rules": "VAL-C-005"
+    },
+    {
+      "source_row": 73,
+      "excel_row": 74,
+      "key": "|MR-ODD-5208",
+      "reason": "ERROR",
+      "rules": "VAL-C-001;VAL-C-008"
+    },
+    {
+      "source_row": 74,
+      "excel_row": 75,
+      "key": "DAL|MR-ODD-5209",
+      "reason": "ERROR",
+      "rules": "VAL-C-006"
+    },
+    {
+      "source_row": 81,
+      "excel_row": 82,
+      "key": "CHI|EL-DAT-1301",
+      "reason": "ERROR",
+      "rules": "VAL-B-003"
+    },
+    {
+      "source_row": 85,
+      "excel_row": 86,
+      "key": "SEA|BD-DSC-9002",
+      "reason": "ERROR",
+      "rules": "VAL-F-003"
+    },
+    {
+      "source_row": 88,
+      "excel_row": 89,
+      "key": "SEA|BD-PRC-9005",
+      "reason": "ERROR",
+      "rules": "VAL-B-001"
+    },
+    {
+      "source_row": 96,
+      "excel_row": 97,
+      "key": "MST|FG-PUMP-9999-A",
+      "reason": "ERROR",
+      "rules": "VAL-B-010"
+    }
+  ],
+  "checks": [
+    {
+      "id": "VAL-R-001",
+      "severity": "ERROR",
+      "kind": "source_total",
+      "description": "Source rows = accepted + rejected + excluded.",
+      "expected": 96,
+      "actual": 96,
+      "status": "PASS",
+      "detail": "source 96 = accepted 64 + rejected 25 + excluded 7"
+    },
+    {
+      "id": "VAL-R-002",
+      "severity": "ERROR",
+      "kind": "tab_count",
+      "description": "Rows in the main tab = source rows - excluded rows.",
+      "expected": 89,
+      "actual": 89,
+      "status": "PASS",
+      "detail": "EgpSystemItemsInterface rows 89 vs source 96 - excluded 7"
+    },
+    {
+      "id": "VAL-R-003",
+      "severity": "ERROR",
+      "kind": "tab_count_equals",
+      "description": "Category tab row count equals main tab row count (one category row per item).",
+      "expected": 89,
+      "actual": 89,
+      "status": "PASS",
+      "detail": "EgpItemCategoriesInterface rows vs EgpSystemItemsInterface rows"
+    },
+    {
+      "id": "REC-001",
+      "severity": "ERROR",
+      "kind": "partition",
+      "description": "Every source row number appears in exactly one of accepted, rejected, excluded.",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS",
+      "detail": "in more than one bucket: []; missing: []; not in source: []"
+    },
+    {
+      "id": "REC-002",
+      "severity": "ERROR",
+      "kind": "summary_agrees",
+      "description": "transform_summary.json agrees with source_items.csv, excluded_items.csv and the tab files.",
+      "expected": {
+        "source_rows": 96,
+        "excluded_rows": 7,
+        "transformed_rows": 89,
+        "staging_rows": 89
+      },
+      "actual": {
+        "source_rows": 96,
+        "excluded_rows": 7,
+        "transformed_rows": 89,
+        "staging_rows": 89
+      },
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "REC-003",
+      "severity": "ERROR",
+      "kind": "validated_set",
+      "description": "Transformed rows = validated rows + rejected records (main tab).",
+      "expected": 89,
+      "actual": 89,
+      "status": "PASS",
+      "detail": "transformed 89; validated 64; rejected 25"
+    },
+    {
+      "id": "REC-004",
+      "severity": "ERROR",
+      "kind": "validated_tab",
+      "description": "EgpItemCategoriesInterface: rows of rejected records are removed, one row per rejected record.",
+      "expected": 25,
+      "actual": 25,
+      "status": "PASS",
+      "detail": "EgpItemCategoriesInterface transformed 89, validated 64"
+    },
+    {
+      "id": "REC-005",
+      "severity": "ERROR",
+      "kind": "staging_follows_main",
+      "description": "Staging rows equal main tab rows (transformed and validated).",
+      "expected": [
+        89,
+        64
+      ],
+      "actual": [
+        89,
+        64
+      ],
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "REC-006",
+      "severity": "ERROR",
+      "kind": "validation_report_agrees",
+      "description": "validation_report.json agrees with rejected_rows.csv and the validated set.",
+      "expected": {
+        "records_total": 89,
+        "records_accepted": 64,
+        "records_rejected": 25
+      },
+      "actual": {
+        "records_total": 89,
+        "records_accepted": 64,
+        "records_rejected": 25
+      },
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "REC-007",
+      "severity": "ERROR",
+      "kind": "no_unresolved_errors",
+      "description": "Validation reports no unresolved ERROR.",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "failed_checks": [],
+  "signoff": {
+    "required": true,
+    "gate": "PKG-008",
+    "status": "PENDING",
+    "note": "Business stakeholder sign-off on the validation and reconciliation reports is a manual gate before packaging."
+  }
+}

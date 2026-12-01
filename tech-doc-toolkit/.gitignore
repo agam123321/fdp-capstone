@@ -1,0 +1,36 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest / testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Node (Mermaid CLI is installed globally; this covers a local install)
+node_modules/
+
+# Temporary files written by tools
+*.tmp
+~$*
+
+# Editor and IDE metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# NOT ignored on purpose: output/ (requirements_bundle.md, spec.yaml, validation_report.md and the
+# output/build/ delivery package) is the evidence the capstone submission asks for.

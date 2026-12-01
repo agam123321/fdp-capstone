@@ -1,0 +1,214 @@
+# Built-in default table of contents (TOC) for a Functional Specification Document (FSD).
+#
+# Used by `docgen.py toc`, and later by `init`, `validate` and `build`.
+# Each section has:
+#   key        unique snake_case id (used as the key in spec.yaml)
+#   title      heading text in the document
+#   required   true = validation fails (or warns in non-strict mode) when the section is empty
+#   diagrams   recommended diagrams for the section: {id, type, title}
+#   guidance   one line on what belongs in the section (also used as the scaffold hint)
+#   children   optional sub-sections (numbered 1.1, 1.2 ...)
+#
+# To override this TOC for a project, see templates/toc_override.example.yaml
+# and use `docgen.py toc --template <file>` (or the DOCGEN_TOC_TEMPLATE environment variable).
+
+document_type: FSD
+title: Functional Specification Document
+version: 1
+
+sections:
+  - key: document_control
+    title: Document Control
+    required: true
+    guidance: Document metadata, revision history, approvers and distribution. Unknown names and dates are TBD.
+    children:
+      - key: revision_history
+        title: Revision History
+        required: true
+        guidance: Version, date, author, change summary. Do not invent authors or dates.
+      - key: approvals
+        title: Approvals and Sign-off
+        required: true
+        guidance: Business and technical approvers and the sign-off status. Owners not named in the sources are TBD.
+
+  - key: introduction
+    title: Introduction
+    required: true
+    guidance: Why the document exists and what it covers.
+    children:
+      - key: purpose
+        title: Purpose
+        required: true
+        guidance: Purpose of the RICE object and of this FSD [cite sources].
+      - key: scope
+        title: Scope
+        required: true
+        guidance: In scope and out of scope, including volumes and organizations. Unconfirmed items are TBD.
+      - key: assumptions_constraints
+        title: Assumptions and Constraints
+        required: true
+        guidance: Fixed dates, volumes, tooling and other constraints, each cited.
+      - key: references
+        title: References
+        required: false
+        guidance: Source register (S1, S2 ...) and related documents.
+
+  - key: business_context
+    title: Business Context
+    required: true
+    guidance: The business situation behind the object.
+    children:
+      - key: business_overview
+        title: Business Overview
+        required: true
+        guidance: Company, programme, objectives and the business need.
+      - key: current_state
+        title: Current State (As-Is)
+        required: true
+        guidance: Legacy system, current process and pain points.
+      - key: future_state
+        title: Future State (To-Be)
+        required: true
+        guidance: Target system and target process.
+        diagrams:
+          - {id: DG-01, type: context, title: System context diagram}
+
+  - key: solution_overview
+    title: Solution Overview
+    required: true
+    guidance: How the requirement is met at a functional level.
+    children:
+      - key: process_flow
+        title: Process Flow
+        required: true
+        guidance: Step-by-step flow from extraction to load, with the quality gates.
+        diagrams:
+          - {id: DG-02, type: process_flow, title: End-to-end process flow}
+      - key: actors_roles
+        title: Actors and Roles
+        required: false
+        guidance: Business and technical roles and their responsibilities. Names are TBD unless sourced.
+
+  - key: functional_requirements
+    title: Functional Requirements
+    required: true
+    guidance: Requirement table with ID, statement, priority and source citation.
+
+  - key: business_rules
+    title: Business Rules
+    required: true
+    guidance: Business rule table with ID, rule, rationale and source citation.
+
+  - key: data_requirements
+    title: Data Requirements
+    required: true
+    guidance: Source and target data, mapping and transformation.
+    children:
+      - key: source_data
+        title: Source Data
+        required: true
+        guidance: Source system, object, columns and volume.
+      - key: target_data
+        title: Target Data
+        required: true
+        guidance: Target structures (tabs and files) and their required status. Unconfirmed names are TBD.
+        diagrams:
+          - {id: DG-03, type: data_model, title: Source to target data model}
+      - key: field_mapping
+        title: Field Mapping
+        required: true
+        guidance: Source field, target field, rule and notes.
+      - key: transformation_rules
+        title: Transformation Rules
+        required: true
+        guidance: Rule ID, type, logic and expected result.
+      - key: reference_data
+        title: Reference Data and Lookups
+        required: false
+        guidance: Code conversion tables. Target-side values not confirmed are TBD.
+        diagrams:
+          - {id: DG-04, type: data_flow, title: Data flow from EBS to Fusion}
+
+  - key: validation_reconciliation
+    title: Validation and Reconciliation
+    required: true
+    guidance: How the output is checked before load.
+    children:
+      - key: validation_rules
+        title: Validation Rules
+        required: true
+        guidance: Rule ID, layer, severity and logic.
+      - key: reconciliation
+        title: Reconciliation
+        required: true
+        guidance: Row-count reconciliation and audit evidence.
+      - key: error_handling
+        title: Error Handling and Rejected Records
+        required: true
+        guidance: Treatment of rejected, excluded and quarantined records.
+        diagrams:
+          - {id: DG-05, type: state, title: Record status lifecycle}
+
+  - key: interfaces_integration
+    title: Interfaces and Integration
+    required: true
+    guidance: Interface inventory, files, load method and job sequence.
+    diagrams:
+      - {id: DG-06, type: sequence, title: Load sequence diagram}
+
+  - key: non_functional_requirements
+    title: Non-Functional Requirements
+    required: true
+    guidance: Quality, performance, availability, security and audit requirements with targets. Undefined targets are TBD.
+
+  - key: security_access
+    title: Security and Access
+    required: false
+    guidance: Roles and access for running, signing off and loading.
+
+  - key: cutover_rollback
+    title: Cutover and Rollback
+    required: false
+    guidance: Cutover window, sequence and rollback approach. Unconfirmed items are TBD.
+
+  - key: testing_acceptance
+    title: Testing and Acceptance
+    required: true
+    guidance: Test scenarios, acceptance criteria and UAT approach.
+
+  - key: open_items
+    title: Open Items, Risks and Conflicts
+    required: true
+    guidance: TBD register, source conflicts, gaps and open questions carried from the requirements bundle.
+    children:
+      - key: tbd_register
+        title: TBD Register
+        required: true
+        guidance: Every TBD in the document with owner (TBD if unknown) and source.
+      - key: conflicts
+        title: Source Conflicts
+        required: true
+        guidance: Conflicts from the requirements bundle, with the values per source. Do not merge silently.
+      - key: risks_issues
+        title: Risks and Issues
+        required: false
+        guidance: Risks and issues stated in the sources.
+
+  - key: traceability_matrix
+    title: Traceability Matrix
+    required: true
+    guidance: Source requirement to document section to test case.
+
+  - key: appendix
+    title: Appendix
+    required: true
+    guidance: Glossary and supporting material.
+    children:
+      - key: glossary
+        title: Glossary
+        required: false
+        guidance: Terms and abbreviations used in the document.
+      - key: source_register
+        title: Source Register
+        required: true
+        guidance: The sources S1, S2 ... in precedence order, copied from the requirements bundle.

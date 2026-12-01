@@ -1,0 +1,15 @@
+TRANSACTION_TYPE,BATCH_ID,ORGANIZATION_CODE,ITEM_NUMBER,CATEGORY_SET_NAME,CATEGORY_NAME
+CREATE,1,SEA,EL-RES-1001,Inventory Category,Electronic Components
+CREATE,1,DAL,EL-RES-1002,Inventory Category,Electronic Components
+CREATE,1,CHI,EL-RES-1003,Inventory Category,Electronic Components
+CREATE,1,SEA,EL-RES-1004,Inventory Category,Electronic Components
+CREATE,1,DAL,EL-RES-1005,Inventory Category,Electronic Components
+CREATE,1,CHI,EL-RES-1006,Inventory Category,Electronic Components
+CREATE,1,SEA,EL-RES-1007,Inventory Category,Electronic Components
+CREATE,1,DAL,EL-RES-1008,Inventory Category,Electronic Components
+CREATE,1,CHI,ME-BLT-2001,Inventory Category,Mechanical Parts
+CREATE,1,SEA,ME-BLT-2002,Inventory Category,Mechanical Parts
+CREATE,1,DAL,ME-BLT-2003,Inventory Category,Mechanical Parts
+CREATE,1,CHI,ME-BLT-2004,Inventory Category,Mechanical Parts
+CREATE,1,SEA,ME-BLT-2005,Inventory Category,Mechanical Parts
+CREATE,1,DAL,ME-BLT-2006,Inventory Category,Mechanical Parts

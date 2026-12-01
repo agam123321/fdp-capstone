@@ -1,0 +1,35 @@
+# Source precedence for the Inventory Item migration FSD.
+# Sources are tagged S1, S2, ... in the order listed here: most authoritative first.
+# When two sources disagree, ingest lists the conflict. It never merges the values silently.
+document_type: FSD
+
+sources:
+  - file: brd_inventory_item_migration.md
+    role: Business Requirements Document
+    authority: authoritative
+  - file: user_stories_rice_requirements.xlsx
+    role: User stories and RICE requirements
+    authority: high
+  - file: nfr_sheet.xlsx
+    role: Non-functional requirements sheet
+    authority: high
+  - file: meeting_notes_item_workshop.md
+    role: Workshop meeting notes
+    authority: medium
+  - file: email_item_description_and_approval.eml
+    role: E-mail from the business owner
+    authority: medium
+
+# Facts that the FSD needs. A fact with no value (or only TBD) in every source is logged as a gap.
+expected_facts:
+  - go_live_deadline
+  - inventory_item_volume
+  - approval_limit_usd
+  - inactive_items_in_scope
+  - item_number_max_length
+  - description_max_length
+  - first_pass_success_target_pct
+  - cutover_downtime_target_hours
+  - rollback_approach
+  - business_owner
+  - first_wave_organizations

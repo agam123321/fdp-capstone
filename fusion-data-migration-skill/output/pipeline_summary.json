@@ -1,0 +1,69 @@
+{
+  "pipeline": "inventory-item-migration",
+  "started_utc": "2026-12-01T09:30:08Z",
+  "status": "PASS",
+  "exit_code": 0,
+  "stopped_at": null,
+  "completed_all_stages": true,
+  "until": "package",
+  "stages": [
+    {
+      "stage": "load",
+      "number": 1,
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.05
+    },
+    {
+      "stage": "lint",
+      "number": 2,
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.28
+    },
+    {
+      "stage": "transform",
+      "number": 3,
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.38
+    },
+    {
+      "stage": "validate",
+      "number": 4,
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.5
+    },
+    {
+      "stage": "reconcile",
+      "number": 5,
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.37
+    },
+    {
+      "stage": "package",
+      "number": 6,
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.33
+    }
+  ],
+  "parameters": {
+    "run_id": null,
+    "batch_id": null,
+    "as_of": null,
+    "skill": "C:\\Users\\AgamRawat\\Desktop\\FDP\\fusion-data-migration-skill\\skills\\inventory-item\\SKILL.md",
+    "workbook": "C:\\Users\\AgamRawat\\Desktop\\FDP\\fusion-data-migration-skill\\samples\\ebs_inventory_items.xlsx",
+    "output_dir": "C:\\Users\\AgamRawat\\Desktop\\FDP\\fusion-data-migration-skill\\output",
+    "signoff_by": "",
+    "allow_unsigned": true
+  },
+  "package": {
+    "status": "PACKAGED",
+    "zip": "package/InventoryItemImport_run-local.zip",
+    "signoff": "PENDING",
+    "report": "package_report.json"
+  }
+}

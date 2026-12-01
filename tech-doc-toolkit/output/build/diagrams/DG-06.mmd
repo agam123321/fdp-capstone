@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant Lead as Data migration lead
+  participant Proc as Item migration
+  participant Owner as Business owner
+  participant Fusion as Oracle Fusion Cloud
+  Lead->>Proc: Run extract, validate, reconcile
+  Proc-->>Lead: Validation and reconciliation reports
+  Lead->>Owner: Send reports for sign-off
+  Owner-->>Lead: Sign-off (approver TBD-025)
+  Lead->>Proc: Package FBDI ZIP (role TBD-022)
+  Proc-->>Lead: FBDI ZIP
+  Lead->>Fusion: Load ZIP (optional, TBD-038)

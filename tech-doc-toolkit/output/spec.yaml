@@ -1,0 +1,806 @@
+# spec.yaml: FSD for the Inventory Item Migration.
+# Scaffolded by `docgen.py init`, then authored by hand from output/requirements_bundle.md only (schema: references/spec-schema.md).
+# Unknown = TBD-nnn (registered in tbd_register). Conflicts are listed, never merged. Sign-off stays PENDING.
+spec_version: 1
+document_type: FSD
+toc:
+  template: default
+  version: 1
+metadata:
+  title: "FSD: Inventory Item Migration"
+  object_name: "Inventory Item Migration"
+  programme: "GlobalTech Manufacturing: Oracle EBS R12 to Oracle Fusion Cloud"
+  version: "0.1"
+  status: draft
+  date: TBD-001
+  authors: [TBD-002]
+  bundle: {file: output/requirements_bundle.md, generated: "2026-11-30 14:38:26Z"}
+  signoff: {required: true, status: PENDING, approver: TBD-003, date: TBD-003}
+
+revision_history:
+  - {version: "0.1", date: TBD-001, author: TBD-002, summary: "First draft authored from the requirements bundle (S1 to S5): all sections written, 4 conflicts and 10 gaps carried as registered markers"}
+
+sources:
+  - {tag: S1, file: brd_inventory_item_migration.md, role: "Business Requirements Document", authority: authoritative}
+  - {tag: S2, file: user_stories_rice_requirements.xlsx, role: "User stories and RICE requirements", authority: high}
+  - {tag: S3, file: nfr_sheet.xlsx, role: "Non-functional requirements sheet", authority: high}
+  - {tag: S4, file: meeting_notes_item_workshop.md, role: "Workshop meeting notes", authority: medium}
+  - {tag: S5, file: email_item_description_and_approval.eml, role: "E-mail from the business owner", authority: medium}
+
+conflicts:
+  - id: C-01
+    topic: inventory_item_volume
+    values:
+      - {source: S1, value: "45,000+", location: "line 87"}
+      - {source: S2, value: "65,000+", location: "sheet 'Facts' row 3"}
+      - {source: S4, value: "45,000+", location: "line 28"}
+    status: UNRESOLVED
+    decided_by: TBD-005
+    tbd: TBD-005
+  - id: C-02
+    topic: inactive_items_in_scope
+    values:
+      - {source: S1, value: "No", location: "line 88"}
+      - {source: S4, value: "Yes", location: "line 27"}
+    status: UNRESOLVED
+    decided_by: TBD-006
+    tbd: TBD-006
+  - id: C-03
+    topic: description_max_length
+    values:
+      - {source: S1, value: "240", location: "line 90"}
+      - {source: S3, value: "240", location: "sheet 'Facts' row 5"}
+      - {source: S5, value: "255", location: "line 24"}
+    status: UNRESOLVED
+    decided_by: TBD-007
+    tbd: TBD-007
+  - id: C-04
+    topic: approval_limit_usd
+    values:
+      - {source: S1, value: TBD-008, location: "line 91"}
+      - {source: S4, value: "25,000", location: "line 26"}
+      - {source: S5, value: "50,000", location: "line 23"}
+    status: UNRESOLVED
+    decided_by: TBD-008
+    tbd: TBD-008
+
+tbd_register:
+  - {id: TBD-001, description: "Document date: no source states a date", section: revision_history, owner: TBD, origin: [], source: [], status: OPEN}
+  - {id: TBD-002, description: "Document author: no source names an author", section: revision_history, owner: TBD, origin: [], source: [], status: OPEN}
+  - {id: TBD-003, description: "Document approver, approval date and sign-off of this FSD", section: approvals, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-004, description: "Test case IDs: no source names any test case", section: traceability_matrix, owner: TBD, origin: [], source: [], status: OPEN}
+  - {id: TBD-005, description: "Decision owner and decision for the item volume (45,000+ or 65,000+)", section: conflicts, owner: TBD, origin: [C-01], source: [S1, S2, S4], status: OPEN}
+  - {id: TBD-006, description: "Decision owner and decision for inactive items in scope (No in S1, Yes in S4)", section: conflicts, owner: TBD, origin: [C-02], source: [S1, S4], status: OPEN}
+  - {id: TBD-007, description: "Decision owner and decision for the description maximum length (240 or 255)", section: conflicts, owner: TBD, origin: [C-03], source: [S1, S3, S5], status: OPEN}
+  - {id: TBD-008, description: "Decision owner and decision for the approval limit in USD (USD 25,000 or USD 50,000; no value in S1)", section: conflicts, owner: TBD, origin: [C-04], source: [S1, S4, S5], status: OPEN}
+  - {id: TBD-009, description: "Scope of item revisions, bills of material, costing and on-hand balances is not confirmed", section: scope, owner: TBD, origin: [G-01], source: [S1], status: OPEN}
+  - {id: TBD-010, description: "Acceptance criteria for the category assignment are not agreed", section: testing_acceptance, owner: TBD, origin: [G-02], source: [S2], status: OPEN}
+  - {id: TBD-011, description: "Business owner for sign-off of the item load is not named", section: approvals, owner: TBD, origin: [G-03], source: [S2], status: OPEN}
+  - {id: TBD-012, description: "Throughput or batch window target for the 45,000+ item load is not defined", section: non_functional_requirements, owner: TBD, origin: [G-04], source: [S3], status: OPEN}
+  - {id: TBD-013, description: "No agreed rollback plan for a failed item load", section: cutover_rollback, owner: TBD, origin: [G-05], source: [S4], status: OPEN}
+  - {id: TBD-014, description: "Owner for correcting the rejected rows at source is not named", section: error_handling, owner: TBD, origin: [G-06], source: [S5], status: OPEN}
+  - {id: TBD-015, description: "Cutover downtime target (hours) is not defined", section: cutover_rollback, owner: TBD, origin: [G-07], source: [S3], status: OPEN}
+  - {id: TBD-016, description: "Rollback approach is not defined", section: cutover_rollback, owner: TBD, origin: [G-08], source: [S2], status: OPEN}
+  - {id: TBD-017, description: "Business owner is not stated in any source", section: approvals, owner: TBD, origin: [G-09], source: [], status: OPEN}
+  - {id: TBD-018, description: "First-wave organizations are not stated in any source", section: scope, owner: TBD, origin: [G-10], source: [], status: OPEN}
+  - {id: TBD-019, description: "Who is the business owner who signs off the item load", section: approvals, owner: TBD, origin: [Q-01], source: [S1], status: OPEN}
+  - {id: TBD-020, description: "Which of the 15 sites and organizations are loaded in the first wave", section: scope, owner: TBD, origin: [Q-02], source: [S1], status: OPEN}
+  - {id: TBD-021, description: "Priority order of the 15 sites for the item load", section: cutover_rollback, owner: TBD, origin: [Q-03], source: [S2], status: OPEN}
+  - {id: TBD-022, description: "Roles that may run the package step in production", section: security_access, owner: TBD, origin: [Q-04], source: [S3], status: OPEN}
+  - {id: TBD-023, description: "Whether the item category set follows the EBS item class or a new Fusion catalog structure", section: field_mapping, owner: TBD, origin: [Q-05], source: [S4], status: OPEN}
+  - {id: TBD-024, description: "Target cutover downtime window, given the current 72 hours", section: cutover_rollback, owner: TBD, origin: [Q-06], source: [S4], status: OPEN}
+  - {id: TBD-025, description: "Who from the business signs off the validation and reconciliation reports before packaging", section: approvals, owner: TBD, origin: [Q-07], source: [S5], status: OPEN}
+  - {id: TBD-026, description: "Whether items shared by several sites are loaded once to the master organization or once per organization", section: scope, owner: TBD, origin: [Q-08], source: [S5], status: OPEN}
+  - {id: TBD-027, description: "Exact Fusion item import tab names and columns until confirmed against Oracle's published FBDI template", section: target_data, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-028, description: "Complete source code lists and Fusion-side code values for unit of measure, item class, status, organization and item type (sample values are placeholders)", section: reference_data, owner: TBD, origin: [], source: [S1, S2], status: OPEN}
+  - {id: TBD-029, description: "Production organization list for the 15 sites", section: source_data, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-030, description: "Parent and child loading order (parent before child) to be agreed with the Fusion consultant", section: field_mapping, owner: TBD, origin: [], source: [S2, S4], status: OPEN}
+  - {id: TBD-031, description: "Derivation rule of the unique source-system reference carried by every target row", section: field_mapping, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-032, description: "Severity (error or warning) of each validation rule is not stated in any source", section: validation_rules, owner: TBD, origin: [], source: [], status: OPEN}
+  - {id: TBD-033, description: "Target date format used when dates are normalized", section: transformation_rules, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-034, description: "Default value applied to a blank item flag", section: transformation_rules, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-035, description: "Numeric bounds for list price and unit weight", section: validation_rules, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-036, description: "Priority of the requirements taken from the BRD and the NFR sheet, which carry no priority", section: functional_requirements, owner: TBD, origin: [], source: [S1, S3], status: OPEN}
+  - {id: TBD-037, description: "Names of the people who hold the roles named in the sources (attendee names are not stated)", section: actors_roles, owner: TBD, origin: [], source: [S4], status: OPEN}
+  - {id: TBD-038, description: "Fusion load method and job sequence (the upload is optional and documented only)", section: interfaces_integration, owner: TBD, origin: [], source: [S1], status: OPEN}
+  - {id: TBD-039, description: "User acceptance testing approach and schedule", section: testing_acceptance, owner: TBD, origin: [], source: [], status: OPEN}
+  - {id: TBD-040, description: "FBDI ZIP file naming and manifest conventions", section: target_data, owner: TBD, origin: [], source: [S1], status: OPEN}
+
+glossary:
+  - {term: "Accepted, rejected, excluded", definition: "The three outcomes of a source row that are reconciled against the source row count", source: [S1, S3]}
+  - {term: BRD, definition: "Business Requirements Document; the most authoritative input for this FSD", source: [S1]}
+  - {term: "Business key", definition: "Organization plus item number; it identifies an item", source: [S1, S2]}
+  - {term: EBS, definition: "Oracle E-Business Suite, the legacy ERP (release R12) and the source system", source: [S1]}
+  - {term: "Exact duplicate", definition: "A source row that repeats another row in full; the first row is kept", source: [S1]}
+  - {term: FBDI, definition: "File-Based Data Import, the framework used to load items into Oracle Fusion Cloud", source: [S1]}
+  - {term: "First-pass success", definition: "Items load into Fusion on the first attempt", source: [S3]}
+  - {term: FSD, definition: "Functional Specification Document; this document", source: [S1]}
+  - {term: "Item class", definition: "Reference code converted to a Fusion value; a retired class is not loaded", source: [S1]}
+  - {term: "Key duplicate", definition: "Rows with the same organization and item number but different content; they are rejected, not merged", source: [S1]}
+  - {term: MTL_SYSTEM_ITEMS_B, definition: "The Oracle EBS R12 source object of the item master", source: [S1]}
+  - {term: "Multi-organization", definition: "The same item number in different organizations is valid", source: [S1]}
+  - {term: NFR, definition: "Non-functional requirement; the NFR sheet is source S3", source: [S3]}
+  - {term: "Orphan child", definition: "A child item whose parent does not exist in the load for the same organization", source: [S1, S2]}
+  - {term: Quarantine, definition: "Rejected rows are held with the failing rule and are not repaired automatically", source: [S1]}
+  - {term: Reconciliation, definition: "Proof that source rows equal accepted plus rejected plus excluded rows", source: [S1, S3]}
+  - {term: "RICE object", definition: "Classification used in the sources; the RICE type of this object is Conversion", source: [S2]}
+  - {term: "Sign-off", definition: "Stakeholder approval that is required before packaging", source: [S1, S4]}
+  - {term: SKU, definition: "Term used in the sources for the inventory items counted in volume statements", source: [S1, S4]}
+  - {term: "Steering committee", definition: "Body that approves change requests above the approval limit", source: [S4]}
+  - {term: UOM, definition: "Unit of measure", source: [S1, S2]}
+  - {term: "Validated set", definition: "The records that pass validation; the completeness target applies to it", source: [S3]}
+
+traceability:
+  - {source_tag: S1, source_id: BR-001, statement: "Item identity (organization + item number) is normalized and unique", doc_ids: [FR-002, BRL-002, BRL-003, BRL-008], sections: [functional_requirements, business_rules, field_mapping, transformation_rules, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-002, statement: "Item descriptions are mandatory, whitespace-normalized and within the length limit", doc_ids: [FR-003, BRL-009], sections: [functional_requirements, business_rules, field_mapping, transformation_rules, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-003, statement: "Unit of measure, item class, status, organization and item type are converted to Fusion values; unknown or blank values are not loaded", doc_ids: [FR-004, BRL-005], sections: [functional_requirements, business_rules, field_mapping, transformation_rules, reference_data, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-004, statement: "Dates are normalized and the end date is not before the start date", doc_ids: [FR-005], sections: [functional_requirements, field_mapping, transformation_rules, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-005, statement: "List price and unit weight are numeric, non-negative and within bounds", doc_ids: [FR-006], sections: [functional_requirements, field_mapping, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-006, statement: "Item flags are defaulted when blank and restricted to Y or N", doc_ids: [FR-007], sections: [functional_requirements, field_mapping, transformation_rules, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-007, statement: "A child item references a parent that exists in the load for the same organization", doc_ids: [FR-010], sections: [functional_requirements, field_mapping, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-008, statement: "Every target row carries a unique source-system reference", doc_ids: [FR-011], sections: [functional_requirements, field_mapping, transformation_rules, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-009, statement: "Row counts reconcile: source rows = accepted + rejected + excluded", doc_ids: [FR-012], sections: [functional_requirements, validation_rules, reconciliation], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-010, statement: "The package is built only when no ERROR validation is unresolved and a stakeholder has signed off", doc_ids: [FR-013, BRL-007, BRL-011], sections: [functional_requirements, business_rules, process_flow, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S1, source_id: BR-011, statement: "Each item has one category assignment", doc_ids: [FR-014], sections: [functional_requirements, field_mapping, transformation_rules, validation_rules], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-001, statement: "Extract item master", doc_ids: [FR-001], sections: [functional_requirements, source_data, process_flow, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-002, statement: "Normalize item identity", doc_ids: [FR-002, BRL-008], sections: [functional_requirements, field_mapping, transformation_rules, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-003, statement: "Convert reference codes", doc_ids: [FR-004], sections: [functional_requirements, transformation_rules, reference_data, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-004, statement: "Handle inactive items", doc_ids: [FR-008, BRL-004], sections: [functional_requirements, business_rules, transformation_rules, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-005, statement: "Reject duplicates", doc_ids: [FR-009, BRL-001, BRL-002, BRL-003], sections: [functional_requirements, business_rules, transformation_rules, validation_rules, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-006, statement: "Validate parent-child items", doc_ids: [FR-010], sections: [functional_requirements, validation_rules, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-007, statement: "Reconcile row counts", doc_ids: [FR-012], sections: [functional_requirements, reconciliation, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-008, statement: "Package for FBDI after sign-off", doc_ids: [FR-013, BRL-007, BRL-011], sections: [functional_requirements, business_rules, process_flow, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S2, source_id: US-009, statement: "Assign item categories", doc_ids: [FR-014], sections: [functional_requirements, field_mapping, transformation_rules, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-001, statement: "Migrated items meet the data quality target", doc_ids: [NF-001], sections: [non_functional_requirements, validation_reconciliation, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-002, statement: "Required fields are filled in the validated set", doc_ids: [NF-002], sections: [non_functional_requirements, validation_rules, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-003, statement: "Items load into Fusion on the first attempt", doc_ids: [NF-003], sections: [non_functional_requirements, testing_acceptance], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-004, statement: "Every run reconciles source rows to accepted, rejected and excluded rows", doc_ids: [NF-004, FR-012], sections: [non_functional_requirements, reconciliation], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-005, statement: "Rule IDs trace from the specification to the log and the output", doc_ids: [NF-005], sections: [non_functional_requirements, reconciliation], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-006, statement: "Migration effort is reduced compared with the manual approach", doc_ids: [NF-006], sections: [non_functional_requirements, purpose], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-007, statement: "Production volume of 45,000+ items is processed within the cutover window", doc_ids: [NF-007], sections: [non_functional_requirements, cutover_rollback], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-008, statement: "Cutover downtime for the item load", doc_ids: [NF-008], sections: [non_functional_requirements, cutover_rollback], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-009, statement: "Only authorised roles can sign off validation and package the load", doc_ids: [NF-009], sections: [non_functional_requirements, security_access], test_cases: [TBD-004]}
+  - {source_tag: S3, source_id: NFR-010, statement: "Files are UTF-8 so special characters are kept", doc_ids: [NF-010], sections: [non_functional_requirements, validation_rules, interfaces_integration], test_cases: [TBD-004]}
+
+sections:
+  # ---------------------------------------------------------------- 1 Document control
+  document_control:
+    content:
+      - type: paragraph
+        text: "This document specifies the migration of the Inventory Item master (RICE type Conversion) from Oracle EBS R12 to Oracle Fusion Cloud [S1, S2]. It is written only from the five requirement sources S1 to S5; every unknown carries a registered marker (TBD-001 to TBD-040) and every source disagreement is listed in the conflict register."
+      - type: table
+        id: T-01
+        caption: "Document metadata"
+        columns: ["Attribute", "Value", "Source"]
+        rows:
+          - ["Title", "FSD: Inventory Item Migration", "[S1]"]
+          - ["RICE object", "Conversion: Inventory Items (item master)", "[S1, S2]"]
+          - ["Programme", "GlobalTech Manufacturing: Oracle EBS R12 to Oracle Fusion Cloud", "[S1]"]
+          - ["Version", "0.1", "This document"]
+          - ["Status", "draft", "This document"]
+          - ["Date", "TBD-001", "This document"]
+          - ["Authors", "TBD-002", "This document"]
+          - ["Requirements bundle", "output/requirements_bundle.md, generated 2026-11-30 14:38:26Z", "This document"]
+          - ["Sign-off status", "PENDING", "This document"]
+      - type: note
+        kind: note
+        text: "The business input describes GlobalTech Manufacturing as a fictitious manufacturer and marks the BRD as a synthetic sample input, not a client document [S1]."
+  revision_history:
+    content:
+      - type: registry
+        registry: revision_history
+  approvals:
+    content:
+      - type: paragraph
+        text: "Business stakeholder sign-off is required before the item load is packaged [S1:BRU-7] and before this document is final. The sign-off status is PENDING; no approval, approver name or date is recorded."
+      - type: table
+        id: T-02
+        caption: "Approvers and sign-off status"
+        columns: ["Role", "Name", "Status", "Source"]
+        rows:
+          - ["Business owner (sign-off of the item load)", "TBD-017", "PENDING", "[S1, S2:US-008] [G-03] [G-09] [Q-01]"]
+          - ["Approver of the validation and reconciliation reports", "TBD-025", "PENDING", "[S5] [Q-07]"]
+          - ["Business owner named for sign-off in the user stories", "TBD-011", "PENDING", "[S2:US-008] [G-03]"]
+          - ["Approver of this document", "TBD-003", "PENDING", "[S1]"]
+          - ["Steering committee (change requests above the approval limit)", "TBD-037", "PENDING", "[S4:D-1] [C-04]"]
+      - type: note
+        kind: warning
+        text: "The business owner is not named in any source: TBD-017, TBD-019. Sign-off must not be recorded until a named person approves."
+
+  # ---------------------------------------------------------------- 2 Introduction
+  introduction:
+    content:
+      - type: paragraph
+        text: "This FSD covers the migration of the Inventory Item master from Oracle E-Business Suite R12 to Oracle Fusion Cloud Applications with the File-Based Data Import (FBDI) framework [S1]. The purpose, scope, assumptions and references are given in the sections below; the requirements, rules, data, validation and cutover topics follow."
+  purpose:
+    content:
+      - type: paragraph
+        text: "The BRD states the business need for migrating the Inventory Item master from Oracle E-Business Suite R12 to Oracle Fusion Cloud Applications with FBDI [S1]. The RICE type of the object is Conversion [S2]. This FSD turns the requirements in S1 to S5 into functional requirements, business rules, data requirements and validation rules for that migration [S1, S2, S3, S4, S5]."
+      - type: list
+        ordered: false
+        items:
+          - "BO-1: Reach 95%+ data quality for the migrated items [S1:BO-1]."
+          - "BO-2: Reduce migration effort by 60% compared with the manual approach [S1:BO-2]; the NFR sheet carries the same target [S3:NFR-006]."
+          - "BO-3: Reach 90% first-pass success on load [S1:BO-3]."
+          - "BO-4: Provide an automated audit trail with row-level reconciliation [S1:BO-4]."
+          - "BO-5: Build a reusable framework for the other migration objects [S1:BO-5]."
+  scope:
+    content:
+      - type: paragraph
+        text: "The scope below is taken from the BRD [S1]. Scope points that the sources leave open or contradict are shown in T-03."
+      - type: list
+        ordered: false
+        items:
+          - "In scope: inventory item master data from the EBS table MTL_SYSTEM_ITEMS_B, 24 extracted columns [S1]."
+          - "In scope: volume of 45,000+ inventory SKUs across the legacy organizations [S1, S4]; one source states 65,000+, see [C-01]."
+          - "In scope: transformation to the Fusion item import structures, a main item tab and an optional item category tab; exact tab names and columns are TBD-027 [S1]."
+          - "In scope: validation, reconciliation and packaging of the FBDI ZIP [S1]."
+          - "Out of scope: Suppliers, Customers and GL Accounts, which are separate migration objects [S1]."
+          - "Out of scope: execution of the Fusion upload, which is optional and documented only [S1]."
+      - type: table
+        id: T-03
+        caption: "Scope points that are open or in conflict"
+        columns: ["Topic", "Status", "Reference", "Source"]
+        rows:
+          - ["Inactive and Obsolete items", "Sources disagree: excluded in S1, migrate as Inactive in S4", "[C-02] TBD-006", "[S1:BRU-4, S4]"]
+          - ["Item volume", "45,000+ in S1 and S4, 65,000+ in S2", "[C-01] TBD-005", "[S1, S2, S4]"]
+          - ["Item revisions, bills of material, costing and on-hand balances", "Scope not confirmed", "[G-01] TBD-009", "[S1]"]
+          - ["First-wave organizations", "Not stated", "[G-10] [Q-02] TBD-018, TBD-020", "[S1]"]
+          - ["Items shared by several sites", "Load once to the master organization or once per organization is open", "[Q-08] TBD-026", "[S5]"]
+          - ["Production organization list for the 15 sites", "Not stated; the sample organizations are MST, IO1, IO2 and IO3", "TBD-029", "[S1]"]
+  assumptions_constraints:
+    content:
+      - type: table
+        id: T-04
+        caption: "Assumptions and constraints"
+        columns: ["ID", "Statement", "Source"]
+        rows:
+          - ["AC-01", "The go-live deadline is Q2 2027 and it is a fixed regulatory deadline.", "[S1, S2, S4, S5]"]
+          - ["AC-02", "Sample data is used for the capstone; the production run uses the same rules.", "[S1]"]
+          - ["AC-03", "The maximum item number length is 40.", "[S1]"]
+          - ["AC-04", "The maximum description length is 240 in S1 and S3 and 255 in S5; the value is not decided, see [C-03] TBD-007.", "[S1, S3, S5]"]
+          - ["AC-05", "The first-pass success target is 90% and the completeness target is 99%.", "[S1, S2, S3]"]
+          - ["AC-06", "The source system is Oracle EBS R12 and the target system is Oracle Fusion Cloud.", "[S1]"]
+          - ["AC-07", "The Fusion tab names and columns are not confirmed against Oracle's published FBDI template: TBD-027.", "[S1]"]
+          - ["AC-08", "The Fusion-side code values used in the sample mappings are placeholders until confirmed: TBD-028.", "[S1, S2:US-003]"]
+          - ["AC-09", "The rollback approach is not defined: TBD-016.", "[S1, S2]"]
+  references:
+    content:
+      - type: registry
+        registry: sources
+
+  # ---------------------------------------------------------------- 3 Business context
+  business_context:
+    content:
+      - type: paragraph
+        text: "The business situation is summarised from the BRD [S1]: a manufacturer with 15 sites that must migrate from Oracle EBS R12 to Oracle Fusion Cloud before a fixed regulatory deadline."
+  business_overview:
+    content:
+      - type: paragraph
+        text: "GlobalTech Manufacturing is a fictitious manufacturer founded in 1995 and headquartered in Chicago, USA. It reports $2.1B revenue, 8,500 employees and 15 manufacturing sites across 12 countries [S1]."
+      - type: paragraph
+        text: "The product lines are Industrial Equipment, Automotive Components, Electronics and Medical Devices [S1]. The legacy ERP is Oracle EBS R12 and the target is Oracle Fusion Cloud Applications; the programme has a fixed regulatory deadline of Q2 2027 [S1, S2, S4, S5]."
+      - type: paragraph
+        text: "The business need is an item master in Fusion that meets the objectives BO-1 to BO-5 in the purpose section [S1]."
+  current_state:
+    content:
+      - type: paragraph
+        text: "The legacy ERP is Oracle EBS R12 [S1]. The pain points below are enterprise-wide and not specific to items [S1]."
+      - type: list
+        ordered: false
+        items:
+          - "Manual migration takes 3 to 6 months per module and 200+ IT hours per module for extraction [S1]."
+          - "About 40% of records fail on the first load attempt and 35% of records have data quality issues [S1]; the NFR sheet repeats the 40% first-load failure rate [S3:NFR-003]."
+          - "There is no automated reconciliation, which creates an audit compliance risk [S1]."
+          - "There is no rollback plan and the cutover downtime is 72 hours [S1, S3:NFR-008]."
+          - "The budget overrun risk is $2.8M [S1]."
+  future_state:
+    content:
+      - type: paragraph
+        text: "Items are migrated from Oracle EBS R12 to Oracle Fusion Cloud with the FBDI framework, through extraction, validation, reconciliation and packaging of an FBDI ZIP, with an automated audit trail and a reusable framework [S1]. DG-01 shows the context. The upload into Fusion is optional and documented only [S1]; the load method is TBD-038."
+      - type: diagram
+        id: DG-01
+        diagram_type: context
+        format: graphviz
+        title: "System context diagram"
+        caption: "Figure 1: Context of the item migration. EBS R12 supplies the item master, the migration produces an FBDI ZIP for Fusion, and the business owner, auditor and steering committee interact with it [S1, S2, S4]"
+        source: |
+          digraph context {
+            rankdir=LR;
+            node [shape=box];
+            ebs [label="Oracle EBS R12"];
+            mig [label="Item migration (FBDI)"];
+            fusion [label="Oracle Fusion Cloud"];
+            owner [label="Business owner (TBD-017)"];
+            auditor [label="Auditor"];
+            steer [label="Steering committee"];
+            ebs -> mig [label="item master"];
+            mig -> fusion [label="FBDI ZIP"];
+            owner -> mig [label="sign-off"];
+            mig -> auditor [label="reconciliation"];
+            steer -> mig [label="change approval"];
+          }
+        cite: [S1, S2, S4]
+
+  # ---------------------------------------------------------------- 4 Solution overview
+  solution_overview:
+    content:
+      - type: paragraph
+        text: "The solution extracts the item master from EBS R12, normalizes and converts it, validates and reconciles the result, and packages it as an FBDI ZIP after stakeholder sign-off [S1, S2]. The steps are listed in the process flow and drawn in DG-02."
+  process_flow:
+    content:
+      - type: list
+        ordered: true
+        items:
+          - "Extract the item master from Oracle EBS R12 to a source file with the 24 MTL_SYSTEM_ITEMS_B columns [S2:US-001]."
+          - "Produce a source quality profile so that quality issues are profiled before load [S2:US-001]."
+          - "Normalize the item identity: trim and upper-case the item number so that duplicates are found reliably [S2:US-002]."
+          - "Exclude exact duplicate rows (first row kept) and reject rows with the same organization and item number but different content [S1:BRU-1, S1:BRU-2, S2:US-005]."
+          - "Convert unit of measure, item class, status, organization and item type to Fusion values; unknown, blank or retired codes are not loaded and are reported [S2:US-003, S1:BR-003]."
+          - "Apply the inactive-item policy by rule; the policy is unresolved [C-02] [S2:US-004]."
+          - "Validate the result; rejected rows are quarantined with the failing rule [S1:BRU-6]."
+          - "Reconcile row counts: source rows = accepted + rejected + excluded [S1:BR-009]."
+          - "Send the validation and reconciliation reports to the stakeholders [S4]; the approver is TBD-025."
+          - "Package the FBDI ZIP only when no ERROR is unresolved and the stakeholder has signed off [S1:BR-010, S2:US-008]."
+          - "Load into Oracle Fusion Cloud is optional and documented only; the method is TBD-038 [S1]."
+      - type: note
+        kind: note
+        text: "The step order follows the order of the user stories US-001 to US-008 and the workshop notes [S2, S4]; no source states a single authoritative order of the exclusion and conversion steps."
+      - type: diagram
+        id: DG-02
+        diagram_type: process_flow
+        format: mermaid
+        title: "End-to-end process flow"
+        caption: "Figure 2: Process flow from extraction to packaging with the validation and sign-off gates; the inactive-item policy is shown in the list above because it is unresolved [C-02] [S1, S2]"
+        source: |
+          flowchart LR
+            A[Extract item master] --> B[Profile source quality]
+            B --> C[Normalize item identity]
+            C --> D[Exclude exact duplicates]
+            D --> E[Convert reference codes]
+            E --> F{Validate}
+            F -->|rejected| G[Quarantine rows]
+            F -->|accepted| H[Reconcile row counts]
+            H --> I{Stakeholder sign-off}
+            I -->|signed| J[Package FBDI ZIP]
+        cite: [S1, S2]
+  actors_roles:
+    content:
+      - type: paragraph
+        text: "The roles below are named in the user stories and the workshop notes [S2, S4]. The names of the people are TBD-037; the business owner is TBD-017."
+      - type: table
+        id: T-05
+        caption: "Actors and roles"
+        columns: ["Role", "Responsibility", "Name", "Source"]
+        rows:
+          - ["Data migration lead", "Wants the item master extracted to a source file and profiled", "TBD-037", "[S2:US-001, S4]"]
+          - ["Data steward", "Wants item numbers normalized and duplicates excluded or rejected", "TBD-037", "[S2:US-002, S2:US-005]"]
+          - ["Fusion functional consultant", "Wants reference codes converted and child items checked against parents", "TBD-037", "[S2:US-003, S2:US-006, S4]"]
+          - ["Business owner (Supply Chain)", "Decides the inactive-item policy and signs off before packaging", "TBD-017", "[S2:US-004, S2:US-008, S5]"]
+          - ["Auditor", "Wants source rows reconciled to accepted, rejected and excluded rows", "TBD-037", "[S2:US-007]"]
+          - ["Product data manager", "Wants every item assigned one category", "TBD-037", "[S2:US-009]"]
+          - ["Steering committee", "Approves change requests above the approval limit", "TBD-037", "[S4:D-1]"]
+
+  # ---------------------------------------------------------------- 5 and 6 Requirements and rules
+  functional_requirements:
+    content:
+      - type: requirements
+        id: T-06
+        caption: "Functional requirements"
+        items:
+          - {id: FR-001, statement: "The system shall extract the item master from Oracle EBS R12 to a source file that holds the 24 MTL_SYSTEM_ITEMS_B columns and shall produce a source quality profile.", priority: Must, source: [S1, S2], source_ref: [US-001], notes: "Volume is 45,000+ in S1 and S4 and 65,000+ in S2 [C-01]."}
+          - {id: FR-002, statement: "The system shall make the item identity (organization plus item number) normalized, with the item number trimmed and upper-cased, of length 1 to 40, and unique.", priority: Must, source: [S1, S2], source_ref: [BR-001, US-002], notes: "The same item number in different organizations is valid [S1:BRU-3]."}
+          - {id: FR-003, statement: "The system shall require an item description that is whitespace-normalized and within the length limit.", priority: TBD-036, source: [S1], source_ref: [BR-002], notes: "The length limit is 240 or 255 [C-03]."}
+          - {id: FR-004, statement: "The system shall convert unit of measure, item class, status, organization and item type to Fusion values, shall not load unknown, blank or retired codes and shall report them.", priority: Must, source: [S1, S2], source_ref: [BR-003, US-003], notes: "Fusion-side values are placeholders: TBD-028."}
+          - {id: FR-005, statement: "The system shall normalize dates and shall ensure that the end date is not before the start date.", priority: TBD-036, source: [S1], source_ref: [BR-004], notes: "Target date format: TBD-033."}
+          - {id: FR-006, statement: "The system shall ensure that list price and unit weight are numeric, non-negative and within bounds.", priority: TBD-036, source: [S1], source_ref: [BR-005], notes: "Bounds: TBD-035."}
+          - {id: FR-007, statement: "The system shall default blank item flags and shall restrict item flags to Y or N.", priority: TBD-036, source: [S1], source_ref: [BR-006], notes: "Default value: TBD-034."}
+          - {id: FR-008, statement: "The system shall handle inactive items according to the agreed policy by rule and shall count excluded rows in the reconciliation.", priority: Must, source: [S1, S2, S4], source_ref: [US-004, BRU-4], notes: "The policy is unresolved [C-02]."}
+          - {id: FR-009, statement: "The system shall exclude exact duplicates, shall reject rows with the same organization and item number but different content, and shall keep the same item in different organizations as valid.", priority: Must, source: [S1, S2], source_ref: [US-005, BRU-1, BRU-2, BRU-3], notes: "Keep the first row of an exact duplicate [S1:BRU-1]."}
+          - {id: FR-010, statement: "The system shall ensure that each child item references a parent that exists in the load for the same organization and shall reject orphan children with the failing rule.", priority: Should, source: [S1, S2, S4], source_ref: [BR-007, US-006], notes: "Parent-before-child load order: TBD-030."}
+          - {id: FR-011, statement: "The system shall give every target row a unique source-system reference.", priority: TBD-036, source: [S1], source_ref: [BR-008], notes: "Derivation: TBD-031."}
+          - {id: FR-012, statement: "The system shall reconcile every run so that source rows equal accepted plus rejected plus excluded rows.", priority: Must, source: [S1, S2, S3], source_ref: [BR-009, US-007, NFR-004], notes: "The same rule is stated in S1, S2 and S3."}
+          - {id: FR-013, statement: "The system shall build the FBDI package only when no ERROR validation is unresolved and a stakeholder has signed off.", priority: Must, source: [S1, S2, S4], source_ref: [BR-010, US-008, BRU-7], notes: "Sign-off owner: TBD-011, TBD-019."}
+          - {id: FR-014, statement: "The system shall assign every item one category; the category set follows the item class unless the business decides otherwise.", priority: Should, source: [S1, S2], source_ref: [BR-011, US-009], notes: "Category structure is open: TBD-023 [Q-05]; acceptance criteria are not agreed: TBD-010 [G-02]."}
+          - {id: FR-015, statement: "The system shall quarantine rejected rows with the failing rule, shall not repair them automatically and shall return them to the business as a correction list.", priority: TBD-036, source: [S1, S4], source_ref: [BRU-6], notes: "Owner for correction at source: TBD-014."}
+  business_rules:
+    content:
+      - type: business_rules
+        id: T-07
+        caption: "Business rules"
+        items:
+          - {id: BRL-001, rule: "Exact duplicate source rows are excluded and the first row is kept.", rationale: "Stated in the BRD; the workshop notes also say exact duplicates are dropped [S1, S4].", source: [S1, S4], source_ref: [BRU-1]}
+          - {id: BRL-002, rule: "Rows that share the same organization and item number but differ in content are rejected, not merged.", rationale: "Same-key rows with different content go to the quarantine list for the business to correct at source [S1, S4].", source: [S1, S4], source_ref: [BRU-2]}
+          - {id: BRL-003, rule: "The same item number in different organizations is valid (multi-organization).", rationale: "Stated in the BRD and repeated in the user story acceptance criteria [S1, S2].", source: [S1, S2], source_ref: [BRU-3, US-005]}
+          - {id: BRL-004, rule: "Inactive and Obsolete items are out of scope and excluded from the load (S1); the workshop asks to migrate them as Inactive (S4).", rationale: "The sources disagree and the conflict is unresolved [C-02]; the decision is TBD-006.", source: [S1, S2, S4], source_ref: [BRU-4, US-004]}
+          - {id: BRL-005, rule: "Items that use a retired item class (OBS-CLASS in the sample) are not loaded.", rationale: "Stated in the BRD [S1].", source: [S1], source_ref: [BRU-5]}
+          - {id: BRL-006, rule: "Rejected rows are quarantined with the failing rule and are not repaired automatically.", rationale: "Rejected rows are returned to the business as a correction list [S1, S4:D-2].", source: [S1, S4], source_ref: [BRU-6]}
+          - {id: BRL-007, rule: "Stakeholder sign-off is required before packaging.", rationale: "Stated in the BRD and decided in the workshop (D-3); the approver is TBD-025 [S1, S4:D-3].", source: [S1, S2, S4], source_ref: [BRU-7, US-008]}
+          - {id: BRL-008, rule: "The maximum item number length is 40.", rationale: "Stated as a key fact in the BRD [S1]; the user story requires length 1 to 40 [S2:US-002].", source: [S1, S2], source_ref: [US-002]}
+          - {id: BRL-009, rule: "The maximum description length is 240 (S1, S3) or 255 (S5); planners ask that descriptions are not truncated (S5).", rationale: "Whether Fusion accepts 255 has to be checked against the FBDI template; the conflict is unresolved [C-03], decision TBD-007.", source: [S1, S3, S5], source_ref: [BR-002]}
+          - {id: BRL-010, rule: "Scope or rule changes above the approval limit go to the steering committee; the limit is USD 25,000 (S4) or USD 50,000 (S5) and S1 gives no value (TBD-008).", rationale: "Decision D-1 in the workshop notes; the e-mail corrects the figure [S4:D-1, S5]. Unresolved [C-04], decision TBD-008.", source: [S1, S4, S5], source_ref: []}
+          - {id: BRL-011, rule: "The package is built only when no ERROR validation is unresolved.", rationale: "Stated in the BRD; the user story says no ZIP while an ERROR is unresolved or sign-off is missing [S1:BR-010, S2:US-008].", source: [S1, S2], source_ref: [BR-010, US-008]}
+
+  # ---------------------------------------------------------------- 7 Data requirements
+  data_requirements:
+    content:
+      - type: paragraph
+        text: "The data requirements cover the source object in EBS R12, the Fusion target structures, the field mapping, the transformation rules and the reference data [S1, S2]. Field names are the concept names used in the sources; the exact Fusion tab names and column names are TBD-027."
+  source_data:
+    content:
+      - type: table
+        id: T-08
+        caption: "Source data"
+        columns: ["Attribute", "Value", "Source"]
+        rows:
+          - ["Source system", "Oracle EBS R12", "[S1]"]
+          - ["Source object", "MTL_SYSTEM_ITEMS_B", "[S1]"]
+          - ["Extracted columns", "24", "[S1, S2:US-001]"]
+          - ["Business key", "Organization plus item number", "[S1:BR-001, S2:US-002]"]
+          - ["Item number length", "1 to 40", "[S1, S2:US-002]"]
+          - ["Volume", "45,000+ in S1 and S4, 65,000+ in S2; unresolved [C-01] TBD-005", "[S1, S2, S4]"]
+          - ["Sample organizations", "MST (master), IO1, IO2 and IO3", "[S1]"]
+          - ["Production organization list", "TBD-029", "[S1]"]
+          - ["Reference mappings", "Unit of measure, item class, item status, organization codes and item type", "[S1]"]
+  target_data:
+    content:
+      - type: table
+        id: T-09
+        caption: "Target data structures"
+        columns: ["Structure", "Status", "Name and columns", "Source"]
+        rows:
+          - ["Main item tab", "In scope", "TBD-027", "[S1]"]
+          - ["Item category tab", "Optional", "TBD-027", "[S1, S2:US-009]"]
+          - ["FBDI ZIP package", "Built by the packaging step after sign-off", "TBD-040", "[S1, S2:US-008]"]
+      - type: paragraph
+        text: "DG-03 shows the source object, the reference mappings and the two target tabs. The entity and attribute names in the figure are concept names from the sources, not Fusion column names, which are TBD-027 [S1]."
+      - type: diagram
+        id: DG-03
+        diagram_type: data_model
+        format: mermaid
+        title: "Source to target data model"
+        caption: "Figure 3: Source object, reference mappings, main item tab and optional category tab; entity names are concepts, the Fusion names are TBD-027 [S1, S2]"
+        source: |
+          erDiagram
+            MTL_SYSTEM_ITEMS_B ||--o| MAIN_ITEM_TAB : "maps to"
+            MAIN_ITEM_TAB ||--o| CATEGORY_TAB : "has category"
+            REFERENCE_MAPPINGS ||--o{ MAIN_ITEM_TAB : "converts codes"
+            MTL_SYSTEM_ITEMS_B {
+              string organization
+              string item_number
+            }
+            MAIN_ITEM_TAB {
+              string organization
+              string item_number
+              string source_system_reference
+            }
+        cite: [S1, S2]
+  field_mapping:
+    content:
+      - type: paragraph
+        text: "The mapping lists the item attributes named in the BRD and the user stories [S1, S2]. Source and target field names are concept names; the Fusion column names are TBD-027. The Rule column points to the transformation rules (TF) and validation rules (VL) in this document."
+      - type: table
+        id: T-10
+        caption: "Field mapping"
+        columns: ["Mapping ID", "Source field", "Target field", "Rule", "Notes", "Source"]
+        rows:
+          - ["FM-001", "Organization", "Main tab: organization (column TBD-027)", "TF-003, VL-005", "Converted to the Fusion organization; part of the business key", "[S1:BR-003, S1:BR-001]"]
+          - ["FM-002", "Item number", "Main tab: item number (column TBD-027)", "TF-001, VL-001, VL-004", "Trimmed and upper-cased; length 1 to 40; unique with the organization", "[S1:BR-001, S2:US-002]"]
+          - ["FM-003", "Item description", "Main tab: description (column TBD-027)", "TF-002, VL-002, VL-003", "Mandatory and whitespace-normalized; length limit is in conflict [C-03]", "[S1:BR-002, S5]"]
+          - ["FM-004", "Unit of measure", "Main tab: unit of measure (column TBD-027)", "TF-003, VL-005", "Converted to the Fusion value TBD-028", "[S1:BR-003]"]
+          - ["FM-005", "Item class", "Main tab: item class (column TBD-027)", "TF-003, VL-005, VL-006", "Converted; a retired class is not loaded", "[S1:BR-003, S1:BRU-5]"]
+          - ["FM-006", "Item status", "Main tab: status (column TBD-027)", "TF-003, TF-008, VL-005", "Converted; Inactive and Obsolete items follow the unresolved policy [C-02]", "[S1:BR-003, S1:BRU-4, S4]"]
+          - ["FM-007", "Item type", "Main tab: item type (column TBD-027)", "TF-003, VL-005", "Converted to the Fusion value TBD-028", "[S1:BR-003]"]
+          - ["FM-008", "Start date and end date", "Main tab: dates (columns TBD-027)", "TF-004, VL-007", "Normalized to the target format TBD-033; end date not before start date", "[S1:BR-004]"]
+          - ["FM-009", "List price", "Main tab: list price (column TBD-027)", "VL-008", "Numeric, non-negative, within bounds TBD-035", "[S1:BR-005]"]
+          - ["FM-010", "Unit weight", "Main tab: unit weight (column TBD-027)", "VL-008", "Numeric, non-negative, within bounds TBD-035", "[S1:BR-005]"]
+          - ["FM-011", "Item flags", "Main tab: item flags (columns TBD-027)", "TF-006, VL-009", "Defaulted when blank (default TBD-034); restricted to Y or N", "[S1:BR-006]"]
+          - ["FM-012", "Parent item", "Parent reference (column TBD-027)", "VL-010", "Parent must exist in the load for the same organization; load order TBD-030", "[S1:BR-007, S2:US-006, S4]"]
+          - ["FM-013", "Derived reference", "Main tab: source-system reference (column TBD-027)", "TF-009, VL-011", "Unique for every target row; derivation TBD-031", "[S1:BR-008]"]
+          - ["FM-014", "Item class", "Category tab: category (column TBD-027)", "TF-010, VL-012", "One category per item; follows the item class unless the business decides otherwise TBD-023", "[S1:BR-011, S2:US-009, S4]"]
+  transformation_rules:
+    content:
+      - type: table
+        id: T-11
+        caption: "Transformation rules"
+        columns: ["Rule ID", "Type", "Logic", "Expected result", "Source"]
+        rows:
+          - ["TF-001", "Normalize", "Trim and upper-case the item number", "Duplicates are found reliably and the item identity is unique", "[S1:BR-001, S2:US-002]"]
+          - ["TF-002", "Normalize", "Normalize whitespace in the item description", "Descriptions are whitespace-normalized", "[S1:BR-002]"]
+          - ["TF-003", "Lookup", "Convert unit of measure, item class, status, organization and item type with the reference mappings", "Fusion values (TBD-028); unknown, blank or retired codes are not loaded and are reported", "[S1:BR-003, S2:US-003]"]
+          - ["TF-004", "Date", "Normalize dates to the target format TBD-033", "Dates are normalized and the end date is not before the start date", "[S1:BR-004]"]
+          - ["TF-005", "Exclude", "Exclude exact duplicate source rows and keep the first row", "Excluded rows are counted in the reconciliation", "[S1:BRU-1, S2:US-004]"]
+          - ["TF-006", "Default", "Default a blank item flag (default TBD-034) and restrict flags to Y or N", "Flags hold Y or N", "[S1:BR-006]"]
+          - ["TF-007", "Reject", "Reject rows with the same organization and item number but different content", "Rejected rows are quarantined with the failing rule", "[S1:BRU-2, S1:BRU-6]"]
+          - ["TF-008", "Exclude", "Apply the inactive-item policy by rule: S1 excludes Inactive and Obsolete items, S4 migrates them as Inactive", "Policy applied by rule and excluded rows counted; the policy is unresolved [C-02] TBD-006", "[S1:BRU-4, S2:US-004, S4]"]
+          - ["TF-009", "Derive", "Give every target row a unique source-system reference (derivation TBD-031)", "Every target row carries a unique reference", "[S1:BR-008]"]
+          - ["TF-010", "Assign", "Assign one category to every item; follow the item class unless the business decides otherwise", "Each item has one category assignment", "[S1:BR-011, S2:US-009]"]
+  reference_data:
+    content:
+      - type: paragraph
+        text: "The sources name five reference mappings: unit of measure, item class, item status, organization codes and item type [S1]. The Fusion-side code values are placeholders until confirmed: TBD-028 [S1, S2:US-003]. DG-04 shows how the mappings feed the conversion."
+      - type: table
+        id: T-12
+        caption: "Reference data and lookups"
+        columns: ["Lookup", "Source value", "Target value", "Source"]
+        rows:
+          - ["Organization", "MST (master)", "TBD-028", "[S1]"]
+          - ["Organization", "IO1", "TBD-028", "[S1]"]
+          - ["Organization", "IO2", "TBD-028", "[S1]"]
+          - ["Organization", "IO3", "TBD-028", "[S1]"]
+          - ["Item class", "OBS-CLASS (retired class in the sample)", "Not loaded", "[S1:BRU-5]"]
+          - ["Item status", "Inactive", "TBD-028 (policy unresolved [C-02])", "[S1:BRU-4, S4]"]
+          - ["Item status", "Obsolete", "TBD-028 (policy unresolved [C-02])", "[S1:BRU-4, S4]"]
+          - ["Unit of measure", "TBD-028", "TBD-028", "[S1:BR-003]"]
+          - ["Item type", "TBD-028", "TBD-028", "[S1:BR-003]"]
+      - type: diagram
+        id: DG-04
+        diagram_type: data_flow
+        format: graphviz
+        title: "Data flow from EBS to Fusion"
+        caption: "Figure 4: Data flow from the EBS extract through conversion, validation and reconciliation to the FBDI ZIP; excluded and rejected rows leave the main flow [S1, S2, S4]"
+        source: |
+          digraph dataflow {
+            rankdir=TB;
+            node [shape=box];
+            ebs [label="Oracle EBS R12"];
+            src [label="Source file"];
+            lk [label="Reference mappings"];
+            tr [label="Normalize and convert"];
+            ex [label="Excluded rows"];
+            va [label="Validate"];
+            rej [label="Quarantined rows"];
+            ok [label="Validated set"];
+            rec [label="Reconciliation"];
+            pkg [label="FBDI ZIP"];
+            fusion [label="Oracle Fusion Cloud"];
+            ebs -> src [label="extract"];
+            src -> tr;
+            lk -> tr;
+            tr -> ex [label="excluded"];
+            tr -> va;
+            va -> rej [label="rejected"];
+            va -> ok [label="accepted"];
+            ex -> rec;
+            rej -> rec;
+            ok -> rec;
+            ok -> pkg [label="after sign-off"];
+            pkg -> fusion [label="load (TBD-038)"];
+          }
+        cite: [S1, S2, S3, S4]
+
+  # ---------------------------------------------------------------- 8 Validation and reconciliation
+  validation_reconciliation:
+    content:
+      - type: paragraph
+        text: "The migrated output is validated and reconciled before packaging [S1, S3]. The quality targets are in T-13."
+      - type: table
+        id: T-13
+        caption: "Quality targets"
+        columns: ["Target", "Value", "Measure", "Source"]
+        rows:
+          - ["Data quality", "95%+", "Validated records divided by transformed records", "[S1:BO-1, S3:NFR-001]"]
+          - ["Completeness", "99%", "Filled required cells divided by required cells", "[S1, S3:NFR-002]"]
+          - ["First-pass success", "90%", "Records loaded without error divided by records loaded", "[S1:BO-3, S3:NFR-003]"]
+          - ["Auditability", "100% of runs", "Reconciliation status BALANCED", "[S3:NFR-004]"]
+          - ["Traceability", "100% of rules", "Rule ID present in the execution log", "[S3:NFR-005]"]
+  validation_rules:
+    content:
+      - type: paragraph
+        text: "The rules are derived from the business requirements, the business rules and the NFR sheet [S1, S3]. The layer is assigned by the author from the nature of the rule. The severity of each rule is not stated in any source: TBD-032."
+      - type: table
+        id: T-14
+        caption: "Validation rules"
+        columns: ["Rule ID", "Layer", "Severity", "Logic", "Source"]
+        rows:
+          - ["VL-001", "Uniqueness", "TBD-032", "Organization plus item number is unique; rows with the same key and different content are rejected, not merged; the same item in different organizations is valid", "[S1:BR-001, S1:BRU-2, S1:BRU-3]"]
+          - ["VL-002", "Completeness", "TBD-032", "The item description is mandatory", "[S1:BR-002]"]
+          - ["VL-003", "Format", "TBD-032", "The item description is within the length limit (240 or 255, unresolved [C-03])", "[S1:BR-002, S5]"]
+          - ["VL-004", "Format", "TBD-032", "The item number length is 1 to 40", "[S1, S2:US-002]"]
+          - ["VL-005", "Completeness", "TBD-032", "Unit of measure, item class, status, organization and item type are converted; unknown or blank values are not loaded and are reported", "[S1:BR-003, S2:US-003]"]
+          - ["VL-006", "Business", "TBD-032", "An item with a retired item class is not loaded", "[S1:BRU-5]"]
+          - ["VL-007", "Business", "TBD-032", "The end date is not before the start date", "[S1:BR-004]"]
+          - ["VL-008", "Format", "TBD-032", "List price and unit weight are numeric, non-negative and within the bounds TBD-035", "[S1:BR-005]"]
+          - ["VL-009", "Format", "TBD-032", "Item flags are Y or N", "[S1:BR-006]"]
+          - ["VL-010", "Business", "TBD-032", "A child item references a parent that exists in the load for the same organization; orphan children are rejected with the failing rule", "[S1:BR-007, S2:US-006]"]
+          - ["VL-011", "Uniqueness", "TBD-032", "Every target row carries a unique source-system reference", "[S1:BR-008]"]
+          - ["VL-012", "Business", "TBD-032", "Each item has one category assignment", "[S1:BR-011]"]
+          - ["VL-013", "Completeness", "TBD-032", "Required fields are filled in the validated set with a completeness of 99%", "[S1, S3:NFR-002]"]
+          - ["VL-014", "Format", "TBD-032", "Files are UTF-8 so that special characters are kept", "[S3:NFR-010]"]
+          - ["VL-015", "Reconciliation", "TBD-032", "Source rows equal accepted plus rejected plus excluded rows", "[S1:BR-009, S3:NFR-004]"]
+  reconciliation:
+    content:
+      - type: paragraph
+        text: "Every run reconciles the source rows to the accepted, rejected and excluded rows, so that the load is auditable [S1:BR-009, S2:US-007, S3:NFR-004]. The reconciliation report goes to the stakeholders before packaging [S4]."
+      - type: table
+        id: T-15
+        caption: "Reconciliation checks"
+        columns: ["Check", "Statement", "Source"]
+        rows:
+          - ["RC-01", "Source rows = accepted + rejected + excluded for every run", "[S1:BR-009, S2:US-007]"]
+          - ["RC-02", "The reconciliation status is BALANCED in 100% of runs", "[S3:NFR-004]"]
+          - ["RC-03", "Rows excluded by the inactive-item policy are counted in the reconciliation; the policy is unresolved [C-02]", "[S2:US-004]"]
+          - ["RC-04", "Rule IDs trace from the specification to the log and the output for 100% of rules", "[S3:NFR-005]"]
+          - ["RC-05", "Row counts must balance at the end of every run and the report goes to the stakeholders before packaging", "[S4]"]
+  error_handling:
+    content:
+      - type: paragraph
+        text: "Records leave the main flow as excluded or rejected; they are counted in the reconciliation and are not repaired automatically [S1:BRU-6, S1:BR-009]. DG-05 shows the record status lifecycle."
+      - type: list
+        ordered: false
+        items:
+          - "Exact duplicates are excluded and the first row is kept [S1:BRU-1]."
+          - "Rows with the same organization and item number but different content are rejected and go to the quarantine list for the business to correct at source [S1:BRU-2, S4]."
+          - "Rejected rows are quarantined with the failing rule and are returned to the business as a correction list [S1:BRU-6, S4:D-2]."
+          - "The owner for correcting the rejected rows at source is not named: TBD-014 [S5] [G-06]."
+          - "Orphan children are rejected with the failing rule [S2:US-006]."
+          - "No package is built while an ERROR is unresolved or sign-off is missing [S2:US-008]."
+      - type: diagram
+        id: DG-05
+        diagram_type: state
+        format: mermaid
+        title: "Record status lifecycle"
+        caption: "Figure 5: Record status lifecycle from extraction to packaging; rejected rows return to the business as a correction list [S1, S3, S4]"
+        source: |
+          stateDiagram-v2
+            [*] --> Extracted
+            Extracted --> Excluded: exclusion rule
+            Extracted --> Transformed
+            Transformed --> Rejected: failing rule
+            Transformed --> Accepted
+            Accepted --> Packaged: after sign-off
+            Rejected --> [*]: correction list
+            Excluded --> [*]
+            Packaged --> [*]
+        cite: [S1, S3, S4]
+
+  # ---------------------------------------------------------------- 9 Interfaces
+  interfaces_integration:
+    content:
+      - type: paragraph
+        text: "The interfaces are the extract from EBS R12, the reference mappings, the Fusion item import structures, the FBDI ZIP and the reports exchanged with the business [S1, S2, S4]. The Fusion upload is optional and documented only; the load method and job sequence are TBD-038 [S1]. DG-06 shows the load sequence."
+      - type: table
+        id: T-16
+        caption: "Interface inventory"
+        columns: ["Interface", "Direction", "Content", "Status", "Source"]
+        rows:
+          - ["IF-01 Item master extract", "EBS R12 to source file", "MTL_SYSTEM_ITEMS_B, 24 columns", "In scope", "[S1, S2:US-001]"]
+          - ["IF-02 Reference mappings", "Input to the conversion", "Unit of measure, item class, status, organization and item type", "In scope; target values TBD-028", "[S1]"]
+          - ["IF-03 Main item tab", "Migration to Fusion", "Item import structure for the main item data", "In scope; names and columns TBD-027", "[S1]"]
+          - ["IF-04 Item category tab", "Migration to Fusion", "One category assignment per item", "Optional; names and columns TBD-027", "[S1, S2:US-009]"]
+          - ["IF-05 FBDI ZIP package", "Migration to Fusion", "ZIP of the tab files, built after sign-off; naming TBD-040", "In scope", "[S1, S2:US-008]"]
+          - ["IF-06 Fusion upload", "Package to Fusion", "Upload and import jobs", "Optional, documented only, not executed; method TBD-038", "[S1]"]
+          - ["IF-07 Validation and reconciliation reports", "Migration to stakeholders", "Reports sent before packaging; approver TBD-025", "In scope", "[S4, S5]"]
+          - ["IF-08 Correction list", "Migration to the business", "Rejected rows returned for correction at source; owner TBD-014", "In scope", "[S4:D-2, S5]"]
+      - type: diagram
+        id: DG-06
+        diagram_type: sequence
+        format: mermaid
+        title: "Load sequence diagram"
+        caption: "Figure 6: Sequence from the run to the optional Fusion load, with the report sign-off before packaging; the packaging role is TBD-022 [S1, S4, S5]"
+        source: |
+          sequenceDiagram
+            participant Lead as Data migration lead
+            participant Proc as Item migration
+            participant Owner as Business owner
+            participant Fusion as Oracle Fusion Cloud
+            Lead->>Proc: Run extract, validate, reconcile
+            Proc-->>Lead: Validation and reconciliation reports
+            Lead->>Owner: Send reports for sign-off
+            Owner-->>Lead: Sign-off (approver TBD-025)
+            Lead->>Proc: Package FBDI ZIP (role TBD-022)
+            Proc-->>Lead: FBDI ZIP
+            Lead->>Fusion: Load ZIP (optional, TBD-038)
+        cite: [S1, S4, S5]
+
+  # ---------------------------------------------------------------- 10 to 13 NFR, security, cutover, testing
+  non_functional_requirements:
+    content:
+      - type: requirements
+        id: T-17
+        caption: "Non-functional requirements"
+        items:
+          - {id: NF-001, statement: "Migrated items shall meet the data quality target of 95%+, measured as validated records divided by transformed records.", priority: TBD-036, source: [S1, S3], source_ref: [NFR-001], notes: "Target 95%+ [S3:NFR-001]; objective BO-1 [S1:BO-1]."}
+          - {id: NF-002, statement: "Required fields shall be filled in the validated set with a completeness of 99%, measured as filled required cells divided by required cells.", priority: TBD-036, source: [S1, S3], source_ref: [NFR-002], notes: "Target 99% [S1, S3]."}
+          - {id: NF-003, statement: "Items shall load into Fusion on the first attempt with a first-pass success of 90%, measured as records loaded without error divided by records loaded.", priority: TBD-036, source: [S1, S2, S3], source_ref: [NFR-003], notes: "About 40% of records fail on the first load today [S3:NFR-003]."}
+          - {id: NF-004, statement: "Every run shall reconcile source rows to accepted, rejected and excluded rows in 100% of runs, with the reconciliation status BALANCED.", priority: TBD-036, source: [S3], source_ref: [NFR-004], notes: "Target 100% of runs [S3:NFR-004]."}
+          - {id: NF-005, statement: "Rule IDs shall trace from the specification to the log and the output for 100% of rules.", priority: TBD-036, source: [S3], source_ref: [NFR-005], notes: "Measure: rule ID present in the execution log [S3:NFR-005]."}
+          - {id: NF-006, statement: "Migration effort shall be reduced by 60% compared with the manual approach, measured as hours per module versus the manual baseline.", priority: TBD-036, source: [S1, S3], source_ref: [NFR-006], notes: "The manual baseline is 200+ hours per module [S3:NFR-006, S1]."}
+          - {id: NF-007, statement: "The production volume of 45,000+ items shall be processed within the cutover window.", priority: TBD-036, source: [S3], source_ref: [NFR-007], notes: "Throughput target: TBD-012 [G-04]; the volume is in conflict [C-01]."}
+          - {id: NF-008, statement: "The cutover downtime for the item load shall meet a target, measured in hours of downtime.", priority: TBD-036, source: [S3], source_ref: [NFR-008], notes: "Target: TBD-015 [G-07]; as-is cutover downtime is 72 hours [S3:NFR-008, S1]."}
+          - {id: NF-009, statement: "Only authorised roles shall be able to sign off validation and package the load.", priority: TBD-036, source: [S3], source_ref: [NFR-009], notes: "The authorised roles are TBD-022 [Q-04]."}
+          - {id: NF-010, statement: "Files shall be UTF-8 so that special characters are kept, checked by an encoding check in the package integrity step.", priority: TBD-036, source: [S3], source_ref: [NFR-010], notes: "Target UTF-8 [S3:NFR-010]."}
+  security_access:
+    content:
+      - type: paragraph
+        text: "Only authorised roles can sign off validation and package the load [S3:NFR-009]. The roles are not defined in the sources: TBD-022 [Q-04]."
+      - type: table
+        id: T-18
+        caption: "Security and access"
+        columns: ["Activity", "Allowed roles", "Source"]
+        rows:
+          - ["Run the package step in production", "TBD-022", "[S3:NFR-009] [Q-04]"]
+          - ["Sign off the validation and reconciliation reports", "TBD-025", "[S3:NFR-009, S5] [Q-07]"]
+          - ["Sign off the item load before packaging", "TBD-019", "[S1:BRU-7, S2:US-008] [Q-01]"]
+  cutover_rollback:
+    content:
+      - type: paragraph
+        text: "The go-live deadline is Q2 2027 and is fixed [S1, S2, S4, S5]. The cutover downtime is 72 hours today [S1, S3:NFR-008]; the target cutover downtime is TBD-015 [S3] [G-07] and the target window is TBD-024 [S4] [Q-06]."
+      - type: paragraph
+        text: "No rollback plan exists for a failed item load: TBD-013 [S1, S4] [G-05]. The rollback approach is TBD-016 [S1, S2] [G-08]."
+      - type: paragraph
+        text: "No throughput or batch window target is defined for the 45,000+ item load: TBD-012 [S3:NFR-007] [G-04]. The first-wave organizations are TBD-018 and TBD-020 [S1] [G-10] [Q-02], the priority order of the 15 sites is TBD-021 [S2] [Q-03], and the parent and child loading order is TBD-030 [S2:US-006, S4]."
+  testing_acceptance:
+    content:
+      - type: paragraph
+        text: "The acceptance criteria are taken from the user stories [S2] and the targets of the NFR sheet [S3]. Test case IDs are TBD-004; the user acceptance testing approach is TBD-039."
+      - type: table
+        id: T-19
+        caption: "Test scenarios and acceptance criteria"
+        columns: ["Scenario", "Acceptance criteria", "Test case", "Source"]
+        rows:
+          - ["TS-01 Extract item master", "Source file holds the 24 MTL_SYSTEM_ITEMS_B columns; a source quality profile is produced.", "TBD-004", "[S2:US-001]"]
+          - ["TS-02 Normalize item identity", "Business key is organization plus item number; length 1 to 40.", "TBD-004", "[S2:US-002]"]
+          - ["TS-03 Convert reference codes", "Unknown, blank or retired codes are not loaded and are reported.", "TBD-004", "[S2:US-003]"]
+          - ["TS-04 Handle inactive items", "Policy applied by rule; excluded rows are counted in the reconciliation. The policy is unresolved [C-02].", "TBD-004", "[S2:US-004]"]
+          - ["TS-05 Reject duplicates", "Same item in different organizations stays valid.", "TBD-004", "[S2:US-005]"]
+          - ["TS-06 Validate parent-child items", "Orphan children are rejected with the failing rule.", "TBD-004", "[S2:US-006]"]
+          - ["TS-07 Reconcile row counts", "Source = accepted + rejected + excluded for every run.", "TBD-004", "[S2:US-007]"]
+          - ["TS-08 Package after sign-off", "No ZIP while an ERROR is unresolved or sign-off is missing.", "TBD-004", "[S2:US-008]"]
+          - ["TS-09 Assign item categories", "Category set follows the item class unless the business decides otherwise; the criteria are not agreed TBD-010 [G-02].", "TBD-004", "[S2:US-009]"]
+          - ["TS-10 Data quality", "95%+ of transformed records are validated.", "TBD-004", "[S3:NFR-001]"]
+          - ["TS-11 Completeness", "99% of required cells are filled in the validated set.", "TBD-004", "[S3:NFR-002]"]
+          - ["TS-12 First-pass success", "90% of records load without error.", "TBD-004", "[S3:NFR-003]"]
+
+  # ---------------------------------------------------------------- 14 Open items
+  open_items:
+    content:
+      - type: paragraph
+        text: "The requirements bundle carries 4 conflicts, 10 gaps and 8 open questions [S1, S2, S3, S4, S5]. All are registered here: 4 conflicts in the conflict register, and 40 TBDs in the register of unknowns (4 document unknowns, 4 conflict decisions, 10 gaps, 8 open questions and 14 further unknowns). All 40 TBDs are OPEN and no conflict is resolved."
+  tbd_register:
+    content:
+      - type: registry
+        registry: tbd_register
+  conflicts:
+    content:
+      - type: registry
+        registry: conflicts
+  risks_issues:
+    content:
+      - type: paragraph
+        text: "The risks below are stated in the sources; the pain points are enterprise-wide, not specific to items [S1]."
+      - type: table
+        id: T-20
+        caption: "Risks and issues"
+        columns: ["Risk ID", "Description", "Related item", "Source"]
+        rows:
+          - ["RK-01", "No rollback plan for a failed item load", "[G-05] [G-08] TBD-013, TBD-016", "[S1, S4]"]
+          - ["RK-02", "No automated reconciliation creates an audit compliance risk", "FR-012, NF-004", "[S1]"]
+          - ["RK-03", "About 40% of records fail on the first load attempt", "NF-003", "[S1, S3:NFR-003]"]
+          - ["RK-04", "Budget overrun risk of $2.8M", "Enterprise-wide risk, not specific to items", "[S1]"]
+          - ["RK-05", "Cutover downtime is 72 hours today and no target is defined", "NF-008, TBD-015", "[S1, S3:NFR-008]"]
+          - ["RK-06", "The Q2 2027 regulatory deadline is fixed and has not moved", "TBD-018", "[S1, S5]"]
+          - ["RK-07", "The sign-off owner is not named, so packaging is blocked", "FR-013, TBD-011", "[S2:US-008]"]
+          - ["RK-08", "No owner is named for correcting rejected rows at source", "FR-015, TBD-014", "[S5]"]
+
+  # ---------------------------------------------------------------- 15 Traceability
+  traceability_matrix:
+    content:
+      - type: paragraph
+        text: "Every requirement ID of the sources S1, S2 and S3 maps to at least one document ID and section [S1, S2, S3]. 30 source IDs are traced: BR-001 to BR-011, US-001 to US-009 and NFR-001 to NFR-010. Test cases are TBD-004."
+      - type: registry
+        registry: traceability
+
+  # ---------------------------------------------------------------- 16 Appendix
+  appendix:
+    content:
+      - type: paragraph
+        text: "The appendix holds the glossary of the terms used in this document and the register of the sources S1 to S5 in precedence order [S1, S2, S3, S4, S5]."
+  glossary:
+    content:
+      - type: registry
+        registry: glossary
+  source_register:
+    content:
+      - type: registry
+        registry: sources

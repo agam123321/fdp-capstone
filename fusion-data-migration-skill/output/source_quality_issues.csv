@@ -1,0 +1,53 @@
+EXCEL_ROW,INVENTORY_ITEM_ID,ORGANIZATION_CODE,SEGMENT1,ISSUE,DETAIL
+43,100003,IO3,EL-RES-1003,exact_duplicate_row,identical to Excel row 4
+43,100003,IO3,EL-RES-1003,business_key_duplicate,org+item IO3/EL-RES-1003 first seen at Excel row 4
+44,100018,IO3,RM-ALR-3004,exact_duplicate_row,identical to Excel row 19
+44,100018,IO3,RM-ALR-3004,business_key_duplicate,org+item IO3/RM-ALR-3004 first seen at Excel row 19
+45,100042,IO1,EL-RES-1004,business_key_duplicate,org+item IO1/EL-RES-1004 first seen at Excel row 5
+46,100043,IO1,ME-BLT-2002,business_key_duplicate,org+item IO1/ME-BLT-2002 first seen at Excel row 11
+47,100044,IO2,RM-PVC-3006,business_key_duplicate,org+item IO2/RM-PVC-3006 first seen at Excel row 21
+48,100045,IO3, mr-wpe-5003 ,business_key_duplicate,org+item IO3/MR-WPE-5003 first seen at Excel row 28
+48,100045,IO3, mr-wpe-5003 ,item_number_needs_normalisation,' mr-wpe-5003 '
+49,100046,IO3,EL-CAP-1101,blank_description,''
+50,100047,IO1,EL-CAP-1102,blank_description,'   '
+51,100048,IO2,ME-NUT-2101,blank_description,''
+52,100049,IO3,MR-TAP-5101,blank_description,'\t'
+53,100050,IO1,PK-LBL-4101,blank_description,''
+54,100051,IO2,EL-CAP-1103,description_all_upper,CERAMIC CAPACITOR 100NF 50V
+55,100052,IO3,EL-CAP-1104,description_all_lower,ceramic capacitor 220nf 50v
+56,100053,IO1,ME-NUT-2102,description_all_upper,"HEX NUT M8, ZINC PLATED"
+57,100054,IO2,ME-NUT-2103,description_all_lower,"hex nut m10, zinc plated"
+58,100055,IO3,EL-CAP-1105,description_whitespace,'  Ceramic capacitor 330nF 50V'
+59,100056,IO1,ME-NUT-2104,description_whitespace,"'Hex nut M12,   zinc  plated  '"
+60,100057,IO2,ME-WSH-2105,description_whitespace,'Flat washer   M8'
+61,100058,IO3,MR-TAP-5102,description_whitespace,'Masking tape 25mm   '
+62,100059,IO1,ME-SCR-2201,invalid_uom,'EACH'
+63,100060,IO2,ME-SCR-2202,invalid_uom,'XX'
+64,100061,IO3,ME-SCR-2203,blank_uom,
+65,100062,IO1,ME-SCR-2204,invalid_uom,'PCS'
+66,100063,IO2,ME-SCR-2205,uom_needs_normalisation,' ea '
+67,100064,IO3,MR-ODD-5201,invalid_item_class,'ZZ-999'
+68,100065,IO1,MR-ODD-5202,invalid_item_class,'UNKNOWN'
+69,100066,IO2,MR-ODD-5203,blank_item_class,
+70,100067,IO3,MR-ODD-5204,retired_item_class,'OBS-CLASS'
+71,100068,IO1,MR-ODD-5205,retired_item_class,'OBS-CLASS'
+72,100069,IO2,MR-ODD-5206,item_class_needs_normalisation,' mro-sup '
+73,100070,IO3,MR-ODD-5207,invalid_status,'XYZ'
+74,100071,ZZ9,MR-ODD-5208,invalid_org,'ZZ9'
+75,100072,IO2,MR-ODD-5209,invalid_item_type,'ZZ'
+76,100073,IO3,EL-OLD-1201,inactive_status,Inactive
+76,100073,IO3,EL-OLD-1201,end_date_in_past,2020-06-30 < 2025-01-01
+77,100074,IO1,EL-OLD-1202,inactive_status,Obsolete
+77,100074,IO1,EL-OLD-1202,end_date_in_past,2019-12-31 < 2025-01-01
+78,100075,IO2,ME-OLD-2301,inactive_status,Inactive
+78,100075,IO2,ME-OLD-2301,end_date_in_past,2021-03-31 < 2025-01-01
+79,100076,IO3,RM-OLD-3101,inactive_status,Obsolete
+79,100076,IO3,RM-OLD-3101,end_date_in_past,2018-12-31 < 2025-01-01
+80,100077,IO1,PK-OLD-4201,inactive_status,Inactive
+81,100078,IO2,FG-OLD-7101,end_date_in_past,2022-01-31 < 2025-01-01
+82,100079,IO3,EL-DAT-1301,end_date_in_past,2014-01-01 < 2025-01-01
+82,100079,IO3,EL-DAT-1301,end_date_before_start_date,2014-01-01 < 2017-06-03
+86,100083,IO1,BD-DSC-9002,description_too_long,241 > 240
+89,100086,IO1,BD-PRC-9005,negative_price,-1.5
+93,100090,IO2,SP-CHR-9103,control_characters,'Label holder\nsecond line of text'
+97,100094,MST,FG-PUMP-9999-A,orphan_child_item,parent FG-PUMP-9999 not in extract

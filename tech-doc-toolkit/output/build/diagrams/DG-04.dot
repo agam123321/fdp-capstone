@@ -1,0 +1,27 @@
+digraph dataflow {
+  rankdir=TB;
+  node [shape=box];
+  ebs [label="Oracle EBS R12"];
+  src [label="Source file"];
+  lk [label="Reference mappings"];
+  tr [label="Normalize and convert"];
+  ex [label="Excluded rows"];
+  va [label="Validate"];
+  rej [label="Quarantined rows"];
+  ok [label="Validated set"];
+  rec [label="Reconciliation"];
+  pkg [label="FBDI ZIP"];
+  fusion [label="Oracle Fusion Cloud"];
+  ebs -> src [label="extract"];
+  src -> tr;
+  lk -> tr;
+  tr -> ex [label="excluded"];
+  tr -> va;
+  va -> rej [label="rejected"];
+  va -> ok [label="accepted"];
+  ex -> rec;
+  rej -> rec;
+  ok -> rec;
+  ok -> pkg [label="after sign-off"];
+  pkg -> fusion [label="load (TBD-038)"];
+}

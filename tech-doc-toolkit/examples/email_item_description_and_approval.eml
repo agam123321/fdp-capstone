@@ -1,0 +1,29 @@
+From: Supply Chain Business Owner <supply.chain.owner@globaltech.example>
+To: Data Migration Lead <data.migration.lead@globaltech.example>
+Cc: Fusion Functional Consultant <fusion.consultant@globaltech.example>
+Subject: Inventory Item migration: approval limit and description length
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Following the workshop, please note two corrections to the draft decisions.
+
+1. Approval limit. The steering committee threshold for change requests is USD 50,000, not the figure noted in the meeting. Please use the following value in the specification.
+
+2. Item description length. Our planners use descriptions up to 255 characters in EBS today. Please do not truncate them. Whether Fusion accepts that length has to be checked against the FBDI template (migration TBD-017).
+
+Reminder: the Q2 2027 regulatory deadline has not moved, so the item load must be ready ahead of the other objects.
+
+- FACT approval_limit_usd = 50,000
+- FACT description_max_length = 255
+- FACT go_live_deadline = Q2 2027
+
+- OPEN QUESTION: Who from the business signs off the validation and reconciliation reports before packaging?
+- OPEN QUESTION: Are items shared by several sites loaded once to the master organization or once per organization?
+- GAP: Owner for correcting the rejected rows at source is not named.
+
+Regards,
+Supply Chain Business Owner
+GlobalTech Manufacturing

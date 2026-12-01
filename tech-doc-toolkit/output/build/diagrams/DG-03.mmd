@@ -1,0 +1,13 @@
+erDiagram
+  MTL_SYSTEM_ITEMS_B ||--o| MAIN_ITEM_TAB : "maps to"
+  MAIN_ITEM_TAB ||--o| CATEGORY_TAB : "has category"
+  REFERENCE_MAPPINGS ||--o{ MAIN_ITEM_TAB : "converts codes"
+  MTL_SYSTEM_ITEMS_B {
+    string organization
+    string item_number
+  }
+  MAIN_ITEM_TAB {
+    string organization
+    string item_number
+    string source_system_reference
+  }

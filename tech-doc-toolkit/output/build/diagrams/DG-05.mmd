@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Extracted
+  Extracted --> Excluded: exclusion rule
+  Extracted --> Transformed
+  Transformed --> Rejected: failing rule
+  Transformed --> Accepted
+  Accepted --> Packaged: after sign-off
+  Rejected --> [*]: correction list
+  Excluded --> [*]
+  Packaged --> [*]

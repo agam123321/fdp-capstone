@@ -1,0 +1,34 @@
+# Example project TOC override. Use it with:
+#   python scripts/docgen.py toc --template templates/toc_override.example.yaml
+#
+# Two forms are supported:
+#
+# 1. Full replacement: a file with its own `sections:` list (same format as fsd_toc.yaml)
+#    and no `extends` key replaces the built-in TOC.
+#
+# 2. Extension of the built-in default (this file): `extends: default` plus any of
+#      override:  {section_key: {field: value, ...}}   change title, required, guidance, diagrams
+#      remove:    [section_key, ...]                   drop a section (and its children)
+#      add:       [{after: key | parent: key, section: {...}}, ...]
+#    Section keys must stay unique.
+
+extends: default
+document_type: FSD
+
+override:
+  security_access:
+    required: true
+    title: Security, Roles and Access
+  cutover_rollback:
+    required: true
+
+remove:
+  - glossary
+
+add:
+  - after: testing_acceptance
+    section:
+      key: training_support
+      title: Training and Support
+      required: false
+      guidance: Training approach and support model. TBD unless sourced.

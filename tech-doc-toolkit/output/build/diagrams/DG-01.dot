@@ -1,0 +1,15 @@
+digraph context {
+  rankdir=LR;
+  node [shape=box];
+  ebs [label="Oracle EBS R12"];
+  mig [label="Item migration (FBDI)"];
+  fusion [label="Oracle Fusion Cloud"];
+  owner [label="Business owner (TBD-017)"];
+  auditor [label="Auditor"];
+  steer [label="Steering committee"];
+  ebs -> mig [label="item master"];
+  mig -> fusion [label="FBDI ZIP"];
+  owner -> mig [label="sign-off"];
+  mig -> auditor [label="reconciliation"];
+  steer -> mig [label="change approval"];
+}

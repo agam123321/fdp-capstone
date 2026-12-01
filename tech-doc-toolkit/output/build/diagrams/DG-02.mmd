@@ -1,0 +1,10 @@
+flowchart LR
+  A[Extract item master] --> B[Profile source quality]
+  B --> C[Normalize item identity]
+  C --> D[Exclude exact duplicates]
+  D --> E[Convert reference codes]
+  E --> F{Validate}
+  F -->|rejected| G[Quarantine rows]
+  F -->|accepted| H[Reconcile row counts]
+  H --> I{Stakeholder sign-off}
+  I -->|signed| J[Package FBDI ZIP]

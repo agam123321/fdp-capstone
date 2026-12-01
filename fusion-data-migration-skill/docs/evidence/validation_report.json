@@ -1,0 +1,764 @@
+{
+  "report": "validation_report",
+  "skill_name": "inventory-item-migration",
+  "skill_version": "0.1.0",
+  "skill_status": "draft",
+  "parameters": {
+    "BATCH_ID": "1",
+    "RUN_ID": "run-local",
+    "AS_OF": "2025-01-01"
+  },
+  "main_tab": "EgpSystemItemsInterface",
+  "inputs": {
+    "tabs": {
+      "EgpSystemItemsInterface": 89,
+      "EgpItemCategoriesInterface": 89
+    },
+    "staging": 89
+  },
+  "status": "PASS_WITH_REJECTIONS",
+  "unresolved_errors": 0,
+  "summary": {
+    "records_total": 89,
+    "records_accepted": 64,
+    "records_rejected": 25,
+    "records_rejected_by_error": 25,
+    "records_rejected_by_cascade": 0,
+    "orphan_category_rows_rejected": 0,
+    "records_with_warnings_accepted": 5,
+    "record_pass_rate": 0.7191,
+    "rule_evaluations": 3204,
+    "rule_evaluations_passed": 3163,
+    "rule_evaluations_failed": 41,
+    "rule_pass_rate": 0.9872,
+    "error_failures": 35,
+    "warning_failures": 6,
+    "rejected_records_by_rule": {
+      "VAL-B-001": 1,
+      "VAL-B-003": 1,
+      "VAL-B-010": 1,
+      "VAL-C-001": 1,
+      "VAL-C-002": 5,
+      "VAL-C-003": 4,
+      "VAL-C-004": 5,
+      "VAL-C-005": 1,
+      "VAL-C-006": 1,
+      "VAL-C-008": 6,
+      "VAL-F-003": 1,
+      "VAL-U-001": 4,
+      "VAL-U-003": 4
+    },
+    "completeness": {
+      "threshold": 0.99,
+      "transformed": {
+        "required_columns": 9,
+        "required_cells": 801,
+        "missing_cells": 17,
+        "populated_cells": 784,
+        "ratio": 0.978777,
+        "meets_threshold": false
+      },
+      "validated_set": {
+        "required_columns": 9,
+        "required_cells": 576,
+        "missing_cells": 0,
+        "populated_cells": 576,
+        "ratio": 1.0,
+        "meets_threshold": true
+      }
+    }
+  },
+  "layers": {
+    "format": {
+      "rules": 11,
+      "evaluated": 979,
+      "passed": 974,
+      "failed": 5,
+      "error_failures": 1,
+      "warning_failures": 4,
+      "pass_rate": 0.9949
+    },
+    "business": {
+      "rules": 14,
+      "evaluated": 1246,
+      "passed": 1241,
+      "failed": 5,
+      "error_failures": 3,
+      "warning_failures": 2,
+      "pass_rate": 0.996
+    },
+    "completeness": {
+      "rules": 9,
+      "evaluated": 713,
+      "passed": 689,
+      "failed": 24,
+      "error_failures": 23,
+      "warning_failures": 1,
+      "pass_rate": 0.9663
+    },
+    "uniqueness": {
+      "rules": 3,
+      "evaluated": 267,
+      "passed": 259,
+      "failed": 8,
+      "error_failures": 8,
+      "warning_failures": 0,
+      "pass_rate": 0.97
+    }
+  },
+  "rules": [
+    {
+      "id": "VAL-F-001",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "max_length",
+      "logic": "ITEM_NUMBER length must not exceed 40 characters.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-002",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "regex",
+      "logic": "ITEM_NUMBER contains only upper-case letters, digits, dot, underscore and hyphen, starting with a letter or digit.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-003",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "max_length",
+      "logic": "DESCRIPTION length must not exceed 240 characters.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 88,
+      "failed": 1,
+      "pass_rate": 0.9888,
+      "failing_excel_rows": [
+        86
+      ]
+    },
+    {
+      "id": "VAL-F-004",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "max_length",
+      "logic": "LONG_DESCRIPTION length must not exceed 4000 characters.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-005",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "numeric",
+      "logic": "LIST_PRICE_PER_UNIT is blank or a decimal number.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-006",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "numeric",
+      "logic": "UNIT_WEIGHT is blank or a decimal number.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-007",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "date_format",
+      "logic": "START_DATE_ACTIVE is blank or a valid date in the target format.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-008",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "date_format",
+      "logic": "END_DATE_ACTIVE is blank or a valid date in the target format.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-009",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "allowed_values",
+      "logic": "Each flag column is Y or N.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-F-010",
+      "layer": "format",
+      "severity": "WARNING",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "casing",
+      "logic": "DESCRIPTION written entirely in upper case or entirely in lower case (at least 4 letters) is flagged for review.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 85,
+      "failed": 4,
+      "pass_rate": 0.9551,
+      "failing_excel_rows": [
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "VAL-F-011",
+      "layer": "format",
+      "severity": "ERROR",
+      "tab": "EgpItemCategoriesInterface",
+      "check_type": "max_length",
+      "logic": "ITEM_NUMBER length in the category tab must not exceed 40 characters.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-001",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "range",
+      "logic": "LIST_PRICE_PER_UNIT is between 0 and 9999999.99 inclusive.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 88,
+      "failed": 1,
+      "pass_rate": 0.9888,
+      "failing_excel_rows": [
+        89
+      ]
+    },
+    {
+      "id": "VAL-B-002",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "range",
+      "logic": "UNIT_WEIGHT is between 0 and 99999.999 inclusive.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-003",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "date_order",
+      "logic": "END_DATE_ACTIVE must not be earlier than START_DATE_ACTIVE.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 88,
+      "failed": 1,
+      "pass_rate": 0.9888,
+      "failing_excel_rows": [
+        82
+      ]
+    },
+    {
+      "id": "VAL-B-004",
+      "layer": "business",
+      "severity": "WARNING",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "active_end_date",
+      "logic": "An item with an active status and an end date before the AS_OF date is flagged for review.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 87,
+      "failed": 2,
+      "pass_rate": 0.9775,
+      "failing_excel_rows": [
+        81,
+        82
+      ]
+    },
+    {
+      "id": "VAL-B-005",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "allowed_from_lookup",
+      "logic": "UOM values are Fusion UOM values from LK-UOM. A blank value is handled by the completeness rules.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-006",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "allowed_from_lookup",
+      "logic": "ITEM_CLASS_NAME is an active Fusion item class from LK-ITEM-CLASS.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-007",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "allowed_from_lookup",
+      "logic": "INVENTORY_ITEM_STATUS_CODE is a Fusion status from LK-STATUS.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-008",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "allowed_from_lookup",
+      "logic": "ORGANIZATION_CODE is a Fusion organization code from LK-ORG.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-009",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "allowed_from_lookup",
+      "logic": "USER_ITEM_TYPE is a Fusion item type from LK-ITEM-TYPE.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-010",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "parent_exists",
+      "logic": "When PARENT_ITEM_NUMBER is not blank, an item with that item number must exist in the same organization in the load.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 88,
+      "failed": 1,
+      "pass_rate": 0.9888,
+      "failing_excel_rows": [
+        97
+      ]
+    },
+    {
+      "id": "VAL-B-011",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required_if",
+      "logic": "WEIGHT_UOM_CODE is required whenever UNIT_WEIGHT is populated.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-012",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpItemCategoriesInterface",
+      "check_type": "exists_in",
+      "logic": "Every category row references an item that exists in the main tab.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-013",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpItemCategoriesInterface",
+      "check_type": "allowed_from_lookup",
+      "logic": "Category tab ORGANIZATION_CODE is a Fusion organization code from LK-ORG.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-B-014",
+      "layer": "business",
+      "severity": "ERROR",
+      "tab": "EgpItemCategoriesInterface",
+      "check_type": "allowed_from_lookup",
+      "logic": "CATEGORY_NAME is an active Fusion item class from LK-ITEM-CLASS (item class is reused as category).",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-C-001",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required",
+      "logic": "The business key columns are populated.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 88,
+      "failed": 1,
+      "pass_rate": 0.9888,
+      "failing_excel_rows": [
+        74
+      ]
+    },
+    {
+      "id": "VAL-C-002",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required",
+      "logic": "DESCRIPTION is populated after trimming.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 84,
+      "failed": 5,
+      "pass_rate": 0.9438,
+      "failing_excel_rows": [
+        49,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "VAL-C-003",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required",
+      "logic": "PRIMARY_UOM_NAME is populated. Unknown and blank source UOM codes arrive blank from TR-004.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 85,
+      "failed": 4,
+      "pass_rate": 0.9551,
+      "failing_excel_rows": [
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "VAL-C-004",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required",
+      "logic": "ITEM_CLASS_NAME is populated. Unknown, blank and retired source classes arrive blank from TR-005.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 84,
+      "failed": 5,
+      "pass_rate": 0.9438,
+      "failing_excel_rows": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
+    },
+    {
+      "id": "VAL-C-005",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required",
+      "logic": "INVENTORY_ITEM_STATUS_CODE is populated. Unknown source statuses arrive blank from TR-006.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 88,
+      "failed": 1,
+      "pass_rate": 0.9888,
+      "failing_excel_rows": [
+        73
+      ]
+    },
+    {
+      "id": "VAL-C-006",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required",
+      "logic": "USER_ITEM_TYPE is populated. Unknown source item types arrive blank from TR-008.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 88,
+      "failed": 1,
+      "pass_rate": 0.9888,
+      "failing_excel_rows": [
+        75
+      ]
+    },
+    {
+      "id": "VAL-C-007",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "required",
+      "logic": "Control columns are populated on every row.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-C-008",
+      "layer": "completeness",
+      "severity": "ERROR",
+      "tab": "EgpItemCategoriesInterface",
+      "check_type": "required",
+      "logic": "All required category columns are populated.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 83,
+      "failed": 6,
+      "pass_rate": 0.9326,
+      "failing_excel_rows": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        74
+      ]
+    },
+    {
+      "id": "VAL-C-009",
+      "layer": "completeness",
+      "severity": "WARNING",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "completeness_ratio",
+      "logic": "Share of required cells that are populated across the main tab is at least 99 percent.",
+      "status": "FAIL",
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 1,
+      "pass_rate": 0.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-U-001",
+      "layer": "uniqueness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "unique",
+      "logic": "ORGANIZATION_CODE plus ITEM_NUMBER is unique in the main tab. The first occurrence is kept, later ones are rejected.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 85,
+      "failed": 4,
+      "pass_rate": 0.9551,
+      "failing_excel_rows": [
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "VAL-U-002",
+      "layer": "uniqueness",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "unique",
+      "logic": "SOURCE_SYSTEM_REFERENCE is unique in the main tab.",
+      "status": "PASS",
+      "evaluated": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-U-003",
+      "layer": "uniqueness",
+      "severity": "ERROR",
+      "tab": "EgpItemCategoriesInterface",
+      "check_type": "unique",
+      "logic": "An item has at most one category per category set in the category tab.",
+      "status": "FAIL",
+      "evaluated": 89,
+      "passed": 85,
+      "failed": 4,
+      "pass_rate": 0.9551,
+      "failing_excel_rows": [
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "VAL-R-001",
+      "layer": "reconciliation",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "reconcile",
+      "logic": "Source rows = accepted + rejected + excluded.",
+      "status": "DEFERRED_TO_RECONCILER",
+      "evaluated": 0,
+      "passed": 0,
+      "failed": 0,
+      "pass_rate": null,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-R-002",
+      "layer": "reconciliation",
+      "severity": "ERROR",
+      "tab": "EgpSystemItemsInterface",
+      "check_type": "reconcile",
+      "logic": "Rows in the main tab = source rows - excluded rows.",
+      "status": "DEFERRED_TO_RECONCILER",
+      "evaluated": 0,
+      "passed": 0,
+      "failed": 0,
+      "pass_rate": null,
+      "failing_excel_rows": []
+    },
+    {
+      "id": "VAL-R-003",
+      "layer": "reconciliation",
+      "severity": "ERROR",
+      "tab": "EgpItemCategoriesInterface",
+      "check_type": "reconcile",
+      "logic": "Category tab row count equals main tab row count (one category row per item).",
+      "status": "DEFERRED_TO_RECONCILER",
+      "evaluated": 0,
+      "passed": 0,
+      "failed": 0,
+      "pass_rate": null,
+      "failing_excel_rows": []
+    }
+  ],
+  "rejection_policy": [
+    "A record is one main tab row plus its category tab rows. A record with at least one failed ERROR rule is REJECTED.",
+    "Rejected records are written to rejected_rows.csv with the failing rule IDs and are NOT part of the validated set.",
+    "A WARNING never rejects a record. Warnings are reported in the results and in the summary.",
+    "Cascade: a child whose parent (VAL-B-010) was rejected is rejected too (reason CASCADE).",
+    "Duplicates keep the first occurrence; later occurrences are rejected (validate.keep_policy_for_duplicates).",
+    "Clean records are written to output/validated/ (same file names and columns as the transformer output).",
+    "The validated set is validated again. Any ERROR left in it is UNRESOLVED and blocks packaging."
+  ],
+  "validated_set": {
+    "tabs": {
+      "EgpSystemItemsInterface": 64,
+      "EgpItemCategoriesInterface": 64
+    },
+    "staging": 64,
+    "revalidation": {
+      "rejected_records": 0,
+      "orphan_rows": 0,
+      "dataset_errors": 0,
+      "error_failures": 0
+    }
+  },
+  "signoff": {
+    "required": true,
+    "gate": "PKG-008",
+    "status": "PENDING",
+    "note": "Business stakeholder sign-off on this validation report and the rejected rows is a MANUAL gate. It must be recorded before packaging (PKG-008). The packager also refuses to run while unresolved ERRORs exist (PKG-007)."
+  },
+  "outputs": {
+    "results_csv": "validation_report_results.csv",
+    "rejected_rows": "rejected_rows.csv",
+    "validated_EgpSystemItemsInterface": "validated/EgpSystemItemsInterface.csv",
+    "validated_EgpItemCategoriesInterface": "validated/EgpItemCategoriesInterface.csv",
+    "validated_staging": "validated/staging_items.csv",
+    "report_json": "validation_report.json",
+    "report_md": "validation_report.md"
+  }
+}
